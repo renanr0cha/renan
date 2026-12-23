@@ -57,6 +57,7 @@ text:
           The text is read on the phone itself. There’s no account and no ads, and photos, prices and totals are never
           uploaded. The website lists the few things that are sent, and when, as an itemised bill.
         shots: [receipt]
+        big: true
   pt:
     line: Lê as notas do mercado e lembra quanto você pagou de verdade.
     intro: >-
@@ -80,3 +81,4 @@ text:
           O texto é lido no próprio celular. Não há conta nem anúncios, e fotos, preços e totais nunca são enviados. O
           site lista as poucas coisas que saem do aparelho, e quando, como uma nota com todos os itens.
         shots: [receipt]
+        big: true

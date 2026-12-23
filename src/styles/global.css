@@ -77,10 +77,10 @@ h1, h2, h3 {
   font-family: var(--display);
   font-weight: 850;
   line-height: 1.05;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
-h2 { font-size: clamp(2.4rem, 1.4rem + 4.2vw, 4.75rem); }
+h2 { font-size: clamp(2.4rem, 1.4rem + 4.2vw, 4.75rem); letter-spacing: -0.025em; }
 
 a { color: var(--link); text-decoration-thickness: 0.08em; text-underline-offset: 0.2em; }
 a:hover { text-decoration-thickness: 0.16em; }
@@ -117,8 +117,23 @@ a:hover { text-decoration-thickness: 0.16em; }
 .button.quiet { background: none; border-color: currentColor; color: inherit; }
 .button.quiet:hover { background: #ffffff1f; }
 
-/* One page flows into the next where the browser knows how */
+/* A name whose letters ride a small wave when you point at it */
+[data-bob] .letters { white-space: nowrap; }
+[data-bob] .letters span { display: inline-block; white-space: pre; }
+
+/* One page flows into the next where the browser knows how. The picture of a project
+   travels from the home page to its own page: one line for each project. */
 @view-transition { navigation: auto; }
+.vt-pousar { view-transition-name: pousar; }
+.vt-radis { view-transition-name: radis; }
+.vt-remynd { view-transition-name: remynd; }
+.vt-events-moncton { view-transition-name: events-moncton; }
+.vt-vagante { view-transition-name: vagante; }
+.vt-zura { view-transition-name: zura; }
+.vt-typing-royale { view-transition-name: typing-royale; }
+.vt-bobbin { view-transition-name: bobbin; }
+.vt-princess-learning { view-transition-name: princess-learning; }
+::view-transition-group(*) { animation-duration: 0.35s; }
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
 }

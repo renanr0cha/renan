@@ -78,7 +78,8 @@ const bands = ['far', 'near', 'low', 'deep'];
      and never so tall that the text below is pushed off the first screen.
      --step is the distance between lines, --feet how far down a line its letters stand. */
   .stage {
-    --f: min(12.9vw, 23.5svh, 15.5rem);
+    --wide: 12.9vw;
+    --f: min(var(--wide), 23.5svh, 15.5rem);
     --step: 1.05;
     --rows: 2;
     --feet: 0.815;
@@ -90,6 +91,8 @@ const bands = ['far', 'near', 'low', 'deep'];
     padding-left: var(--margin);
     cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none;
   }
+  /* "coisas legais" is longer than "nice things" */
+  .stage:lang(pt) { --wide: 12vw; }
   .stage.held { cursor: grabbing; }
 
   .water { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -145,7 +148,7 @@ const bands = ['far', 'near', 'low', 'deep'];
   }
   /* Phones: three lines, three waters */
   @media (max-width: 44rem) {
-    .stage { --rows: 3; --step: 0.98; --f: min(22.5vw, 17svh); --top: 8.1rem; }
+    .stage { --rows: 3; --step: 0.98; --f: min(20.4vw, 17svh); --top: 8.1rem; }
     .low { display: block; }
     .row-2 { top: calc(var(--top) + var(--f) * var(--step) * 2); z-index: 5; }
     .words .spacer { display: none; }

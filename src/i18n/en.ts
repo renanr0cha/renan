@@ -130,9 +130,13 @@ export const en = {
       'My roots are in the Amazon and my home is near Moncton, New Brunswick. That’s most of a continent apart, and yet both places have a wide brown river that sometimes changes its mind.',
       'The tide comes in, meets the current, and a wave runs the wrong way, upstream. In Brazil it’s the pororoca. In Moncton it’s the tidal bore, and people stand on the bank to watch it pass. The same ocean does both.',
     ],
-    more: [
-      'At work I’m a software developer with a pinch of UX and UI design, at {job}. What I make on my own comes out under the name {studio}.',
-      'Right now I’m studying Python, C# and Swift. Good things to ask me about: web development, product design, places to travel to, and games.',
+    /** Both waves are drawn at the same scale. Heights: City of Moncton (0.5 to 1 m) and Wikipedia (up to 4 m). */
+    waves: { far: 'Pororoca, Amazon', farHeight: 'up to 4 m', near: 'Tidal bore, Moncton', nearHeight: 'up to 1 m', scale: 'Same scale, seen from the bank.' },
+    facts: [
+      { title: 'At work', text: 'Software developer with a pinch of UX and UI design, at {job}.' },
+      { title: 'On my own', text: 'The apps, sites and games on this page. I publish them as {studio}.' },
+      { title: 'Studying now', text: 'Python, C# and Swift.' },
+      { title: 'Ask me about', text: 'Web development, product design, places to travel to, and games.' },
     ],
     experience: 'Where I’ve worked',
     education: 'Where I’ve studied',

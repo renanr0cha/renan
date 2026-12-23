@@ -57,6 +57,7 @@ text:
           The website has the second level of the game, tile for tile, so parents can see what it’s like today. The game
           works offline, has no ads and collects nothing.
         shots: [stars]
+        big: true
   pt:
     line: Um jogo calmo de contar estrelas, para crianças de 4 a 7 anos.
     intro: >-
@@ -79,3 +80,4 @@ text:
           O site tem a segunda fase do jogo, bloco por bloco, para os pais verem como ele é hoje. O jogo funciona sem
           internet, não tem anúncios e não coleta nada.
         shots: [stars]
+        big: true

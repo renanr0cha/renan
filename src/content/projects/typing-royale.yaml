@@ -48,6 +48,7 @@ text:
           If the queue is empty, after about 15 seconds you race against ghosts, which are recorded runs of other players.
           They’re always labelled as ghosts, and those races don’t count for the leaderboard.
         shots: [ghosts]
+        big: true
   pt:
     line: Até dez pessoas, um texto, e quem terminar primeiro ganha.
     intro: >-
@@ -68,3 +69,4 @@ text:
           Se a fila estiver vazia, depois de uns 15 segundos você corre contra fantasmas, que são corridas gravadas de
           outras pessoas. Eles sempre aparecem como fantasmas, e essas corridas não contam para o ranking.
         shots: [ghosts]
+        big: true

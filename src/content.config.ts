@@ -10,8 +10,8 @@ const story = z.object({
   line: z.string(),
   /** What the project is for */
   intro: z.string(),
-  /** Decisions worth reading about. `shots` are ids from the list of screenshots. */
-  sections: z.array(z.object({ title: z.string(), text: z.string(), shots: z.array(z.string()).default([]) })),
+  /** Decisions worth reading about. `shots` are ids from the list of screenshots; `big` gives them the full width. */
+  sections: z.array(z.object({ title: z.string(), text: z.string(), shots: z.array(z.string()).default([]), big: z.boolean().default(false) })),
   /** What Renan learned, in his own words. The section appears once this is filled in. */
   learned: z.string().optional(),
 });

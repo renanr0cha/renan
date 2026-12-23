@@ -57,6 +57,7 @@ text:
           The page sets no cookies, loads nothing from other companies and runs no scripts. The countdown, the calendar
           and the phone you can press on it are HTML and CSS.
         shots: [year]
+        big: true
   pt:
     line: Lembretes de contas que não saem do seu celular.
     intro: >-
@@ -79,3 +80,4 @@ text:
           A página não usa cookies, não carrega nada de outras empresas e não roda nenhum script. A contagem, o calendário
           e o celular em que dá para tocar são HTML e CSS.
         shots: [year]
+        big: true

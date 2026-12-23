@@ -10,7 +10,7 @@ const w = { width: 1600, front, length, rise, level: height * 0.62 };
   {[1, 2].map((n) => <path class="line" d={waterPath({ ...w, level: w.level + n * 13, rise: rise * (0.75 - n * 0.2), front: front + n * 26 }, undefined, 16)} />)}
 </svg>
 <style>
-  .water { width: 100%; height: clamp(4.5rem, 8vw, 7.5rem); }
+  .water { width: 100%; height: var(--water, 6rem); }
   .deep .body { fill: var(--silt-deep); }
   .near .body { fill: var(--silt-near); }
   .line { fill: none; stroke: #ffffff2e; stroke-width: 1.5; vector-effect: non-scaling-stroke; }

@@ -28,7 +28,7 @@ const sizes = { wide: '(max-width: 56rem) 90vw, 62vw', half: '(max-width: 56rem)
     <Image class:list={['cover', `vt-${project.id}`]} src={cover.src} alt={cover.alt[locale] ?? cover.alt.en} widths={[480, 760, 1100, 1600]} sizes={sizes} quality={76} loading="lazy" />
   )}
   <div class="words">
-    <h4><a href={workPath(locale, project.id)}>{p.name}</a></h4>
+    <h4><a href={workPath(locale, project.id)} data-bob>{p.name}</a></h4>
     <p class="line">{story.line}</p>
     <p class="meta soft">
       <span>{d.status[p.status]}</span>
@@ -40,7 +40,7 @@ const sizes = { wide: '(max-width: 56rem) 90vw, 62vw', half: '(max-width: 56rem)
 <style>
   .entry { position: relative; }
   .cover { width: 100%; border-radius: 10px; }
-  h4 { font: 850 clamp(1.7rem, 1.3rem + 1.3vw, 2.5rem)/1.05 var(--display); letter-spacing: -0.03em; }
+  h4 { font: 850 clamp(1.7rem, 1.3rem + 1.3vw, 2.5rem)/1.05 var(--display); letter-spacing: -0.02em; }
   h4 a { color: inherit; text-decoration: none; }
   h4 a::after { content: ''; position: absolute; inset: 0; }
   .entry:hover h4 a { text-decoration: underline; text-decoration-thickness: 0.09em; text-decoration-color: var(--guara); }
@@ -51,18 +51,24 @@ const sizes = { wide: '(max-width: 56rem) 90vw, 62vw', half: '(max-width: 56rem)
   .meta a { position: relative; z-index: 1; padding-block: 0.4rem; margin-block: -0.4rem; }
   .words { padding-top: 1.35rem; }
 
-  .wide, .side { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: end; }
+  .wide, .side, .phones { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: end; }
   .wide > :first-child { grid-column: 1 / span 8; }
   .wide .words { grid-column: 9 / -1; padding: 0; }
   .wide.flip > :first-child { grid-column: 5 / -1; grid-row: 1; }
   .wide.flip .words { grid-column: 1 / span 4; grid-row: 1; }
   .side > :first-child { grid-column: 1 / span 5; }
   .side .words { grid-column: 6 / -1; padding: 0; align-self: center; }
+  .phones .row { grid-column: 1 / span 8; }
+  .phones .words { grid-column: 9 / -1; padding: 0; }
   .row { display: flex; gap: clamp(0.6rem, 1.6vw, 1.5rem); }
-  .row img { border-radius: 8px; width: 160px; flex: 0 1 160px; min-width: 0; }
+  .row img { border-radius: 10px; width: 160px; flex: 0 1 190px; min-width: 0; }
 
   @media (max-width: 56rem) {
-    .wide, .side { display: block; }
-    .wide .words, .side .words { padding-top: 1.1rem; }
+    .wide, .side, .phones { display: block; }
+    .wide .words, .side .words, .phones .words { padding-top: 1.1rem; }
   }
 </style>
+
+<script>
+  import '../scripts/bob';
+</script>

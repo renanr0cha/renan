@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { pick, t, type Locale } from '../i18n';
 import { person, type Job } from '../config/site';
+import { bore, waterPath, type Water } from '../lib/bore';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -11,51 +12,107 @@ const links: Record<string, { name: string; url: string }> = { job: person.job, 
 /** Turns "{job}" in a text into a link */
 const parts = (text: string) => text.split(/(\{\w+\})/).map((s) => links[s.slice(1, -1)] ?? s);
 const lists: [string, Job[]][] = [[d.about.experience, person.experience], [d.about.education, person.education]];
+
+// The two waves, one unit of height for both. The crest is where the curve is highest.
+const PER_METRE = 52;
+let crest = 0;
+for (let x = 0; x < 1; x += 0.01) if (bore(x) > bore(crest)) crest = x;
+const wave = (metres: number, front: number, length: number, level: number): Water => ({ width: 1440, front, length, level, rise: (metres * PER_METRE) / bore(crest) });
+const far = wave(4, 1030, 330, 262);
+const near = wave(1, 170, 190, 322);
+const strata = (w: Water, n: number) => waterPath({ ...w, level: w.level + n * 17, rise: w.rise * (0.8 - n * 0.2), front: w.front + n * 20 }, undefined, 10);
+/** Height of a wave: a line from low water to the crest, with a tick at each end */
+const measure = (w: Water, x: number) => `M${x} ${w.level}V${(w.level - w.rise * bore(crest)).toFixed(1)}M${x - 9} ${w.level}h18M${x - 9} ${(w.level - w.rise * bore(crest)).toFixed(1)}h18`;
 ---
 
-<section id="about" class="about wrap" aria-labelledby="about-title">
-  <h2 id="about-title">{d.about.title}</h2>
-  <div class="grid">
-    <div class="story">
-      {d.about.paragraphs.map((p) => <p class="lead">{p}</p>)}
-    </div>
-    <div class="more">
+<section id="about" class="about" aria-labelledby="about-title">
+  <div class="sky wrap">
+    <h2 id="about-title">{d.about.title}</h2>
+    <div class="grid">
+      <div class="story">{d.about.paragraphs.map((p) => <p class="lead">{p}</p>)}</div>
       {person.portrait && <Image class="portrait" src={person.portrait.src} alt={pick(person.portrait.alt, locale)} width={640} loading="lazy" />}
-      {d.about.more.map((text) => (
-        <p>{parts(text).map((s) => (typeof s === 'string' ? s : <a href={s.url}>{s.name}</a>))}</p>
-      ))}
     </div>
   </div>
-  {lists.filter(([, jobs]) => jobs.length > 0).map(([title, jobs]) => (
-    <div class="jobs">
-      <h3>{title}</h3>
-      <ol>
-        {jobs.map((job) => (
-          <li>
-            <span class="soft">{job.from} – {job.to ?? d.about.now}</span>
-            <div>
-              <strong>{pick(job.title, locale)}</strong>, {job.url ? <a href={job.url}>{job.place}</a> : job.place}
-              {job.text && <p>{pick(job.text, locale)}</p>}
-            </div>
-          </li>
-        ))}
-      </ol>
-    </div>
-  ))}
+
+  <div class="waves">
+    <svg viewBox="0 0 1440 380" preserveAspectRatio="none" aria-hidden="true">
+      <path class="far" d={waterPath(far, 382, 10)} />
+      {[1, 2, 3].map((n) => <path class="line" d={strata(far, n)} />)}
+      <path class="size" d={measure(far, 915)} />
+      <path class="near" d={waterPath(near, 382, 10)} />
+      {[1, 2].map((n) => <path class="line faint" d={strata(near, n)} />)}
+      <path class="size" d={measure(near, 128)} />
+    </svg>
+    <p class="label label-far"><strong>{d.about.waves.farHeight}</strong> {d.about.waves.far}</p>
+    <p class="label label-near"><strong>{d.about.waves.nearHeight}</strong> {d.about.waves.near}</p>
+  </div>
+
+  <div class="bed on-silt wrap">
+    <p class="soft scale">{d.about.waves.scale}</p>
+    <dl>
+      {d.about.facts.map((fact) => (
+        <div>
+          <dt>{fact.title}</dt>
+          <dd>{parts(fact.text).map((s) => (typeof s === 'string' ? s : <a href={s.url}>{s.name}</a>))}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
 </section>
 
+{lists.filter(([, jobs]) => jobs.length > 0).map(([title, jobs]) => (
+  <section class="jobs wrap">
+    <h3>{title}</h3>
+    <ol>
+      {jobs.map((job) => (
+        <li>
+          <span class="soft">{job.from} – {job.to ?? d.about.now}</span>
+          <div>
+            <strong>{pick(job.title, locale)}</strong>, {job.url ? <a href={job.url}>{job.place}</a> : job.place}
+            {job.text && <p>{pick(job.text, locale)}</p>}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+))}
+
 <style>
-  .about { padding-top: var(--section); }
-  .grid { margin-top: clamp(1.75rem, 3vw, 2.75rem); row-gap: 2.5rem; }
+  .about { margin-top: var(--section); background: var(--sky); }
+  .sky { padding-top: clamp(4.5rem, 9vw, 8rem); }
+  .grid { margin-top: clamp(1.75rem, 3vw, 2.75rem); row-gap: 2.5rem; align-items: start; }
   .story { grid-column: 1 / span 7; }
-  .more { grid-column: 9 / -1; padding-top: 0.3rem; }
-  p + p { margin-top: 1em; }
-  .portrait { border-radius: 10px; margin-bottom: 1.5rem; }
-  .jobs { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
-  .jobs h3 { font-size: 1.6rem; }
+  .story p + p { margin-top: 1em; }
+  .portrait { grid-column: 9 / -1; border-radius: 10px; }
+
+  .waves { position: relative; height: clamp(15rem, 27vw, 25rem); margin-top: clamp(-7rem, -6vw, -1rem); pointer-events: none; }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .far { fill: var(--silt-far); }
+  .near { fill: var(--silt-near); }
+  .line { fill: none; stroke: #ffffff66; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+  .faint { stroke: #ffffff3d; }
+  .size { fill: none; stroke: var(--ink); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+  .label { position: absolute; line-height: 1.25; font-size: 1rem; }
+  .label strong { display: block; font: 800 1.45rem/1.1 var(--display); letter-spacing: -0.015em; }
+  .label-far { right: 37.6%; top: 43%; text-align: right; }
+  .label-near { left: 11.2%; top: 52%; }
+
+  .bed { background: var(--silt-near); padding-block: 0.25rem clamp(3rem, 6vw, 5rem); margin-top: -1px; }
+  :global(:root) { --bed-soft: light-dark(#fbeee5, #e3cbbd); }
+  .bed .soft { color: var(--bed-soft); }
+  .scale { font-size: 1rem; }
+  dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 2rem var(--gap); margin-top: clamp(2rem, 4vw, 3.5rem); }
+  dt { font: 800 1.35rem/1.15 var(--display); letter-spacing: -0.015em; }
+  dd { margin-top: 0.6rem; max-width: 24rem; }
+
+  .jobs { padding-top: var(--section); }
+  .jobs h3 { font-size: 1.9rem; }
   .jobs li { display: grid; grid-template-columns: 11rem 1fr; gap: var(--gap); padding-block: 1.1rem; border-top: 1px solid var(--rule); margin-top: 1rem; }
   @media (max-width: 56rem) {
-    .story, .more { grid-column: 1 / -1; }
+    .story, .portrait { grid-column: 1 / -1; }
+    .waves { margin-top: 1rem; }
+    .label-far { right: 39.5%; top: 18%; }
+    .label-near { left: 13%; top: 45%; }
     .jobs li { display: block; }
   }
 </style>

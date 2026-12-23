@@ -55,6 +55,7 @@ text:
           night and goes quiet as soon as you’ve filled it. If a hotel cancels, add that email too, and its nights are
           empty again.
         shots: [night]
+        big: true
       - title: Next to the map, where trips get planned
         text: >-
           A browser extension opens your trip beside Google Maps. Pick a place, pick a day, add it. It isn’t in the Chrome
@@ -78,6 +79,7 @@ text:
           para de falar nisso assim que você resolve. Se o hotel cancelar, jogue esse e-mail lá também, e as noites voltam
           a ficar vazias.
         shots: [night]
+        big: true
       - title: Ao lado do mapa, onde a viagem nasce
         text: >-
           Uma extensão abre a sua viagem ao lado do Google Maps. Escolha um lugar, escolha um dia, adicione. Ela ainda não

@@ -130,9 +130,12 @@ export const pt: Dictionary = {
       'Minhas raízes estão na Amazônia e minha casa fica perto de Moncton, em New Brunswick. É quase um continente de distância, mas os dois lugares têm um rio largo e barrento que, de vez em quando, muda de ideia.',
       'A maré sobe, encontra a correnteza e uma onda corre ao contrário, rio acima. No Brasil é a pororoca. Em Moncton é o “tidal bore”, e tem gente que para na beira do rio só para ver passar. É o mesmo oceano que faz os dois.',
     ],
-    more: [
-      'No trabalho, sou desenvolvedor de software com uma pitada de UX e UI design na {job}. O que eu faço por conta própria sai com o nome {studio}.',
-      'No momento estou estudando Python, C# e Swift. Bons assuntos para puxar comigo: desenvolvimento web, design de produto, lugares para viajar e jogos.',
+    waves: { far: 'Pororoca, Amazônia', farHeight: 'até 4 m', near: 'Tidal bore, Moncton', nearHeight: 'até 1 m', scale: 'Na mesma escala, vistas da margem.' },
+    facts: [
+      { title: 'No trabalho', text: 'Desenvolvedor de software com uma pitada de UX e UI design, na {job}.' },
+      { title: 'Por conta própria', text: 'Os aplicativos, sites e jogos desta página, que eu publico como {studio}.' },
+      { title: 'Estudando agora', text: 'Python, C# e Swift.' },
+      { title: 'Puxe assunto sobre', text: 'Desenvolvimento web, design de produto, lugares para viajar e jogos.' },
     ],
     experience: 'Onde trabalhei',
     education: 'Onde estudei',

@@ -46,7 +46,7 @@ const data = {
   title={`${p.name}: ${story.line.replace(/\.$/, '')}`}
   description={story.intro.length > 200 ? `${story.intro.slice(0, 197).replace(/\s\S*$/, '')}…` : story.intro}
   alternates={alternates}
-  preview={`/og/${project.id}.png`}
+  preview={`/og/${project.id}.jpg`}
   data={data}
 >
   <article>
@@ -55,17 +55,19 @@ const data = {
       <Water height={130} front={-190} length={390} rise={30} />
       <div class:list={['deep', 'on-silt', 'wrap', { tucked: cover.kind === 'page' }]}>
         <div class="grid">
-          <p class="line">{story.line}</p>
+          <div class="what">
+            <p class="line">{story.line}</p>
+            <p class="actions">
+              {p.url && <a class="button" href={p.url}>{d.project.visit(p.name)}</a>}
+              {p.demo && <a class="button quiet" href={p.demo}>{d.project.demo}</a>}
+              {p.code && <a class="button quiet" href={p.code}>{d.project.code}</a>}
+            </p>
+          </div>
           <dl>
             <div><dt>{d.project.status}</dt><dd>{d.status[p.status]}{p.statusNote && `. ${p.statusNote[locale] ?? p.statusNote.en}`}</dd></div>
             <div><dt>{d.project.platform}</dt><dd>{p.platform[locale] ?? p.platform.en}</dd></div>
             <div><dt>{d.project.built}</dt><dd>{new Intl.ListFormat(d.lang, { type: 'conjunction' }).format(p.built)}</dd></div>
           </dl>
-          <p class="actions">
-            {p.url && <a class="button" href={p.url}>{d.project.visit(p.name)}</a>}
-            {p.demo && <a class="button quiet" href={p.demo}>{d.project.demo}</a>}
-            {p.code && <a class="button quiet" href={p.code}>{d.project.code}</a>}
-          </p>
         </div>
       </div>
     </header>
@@ -73,6 +75,7 @@ const data = {
     {cover.kind === 'page' && (
       <div class="cover wrap">
         <Image class={`vt-${project.id}`} src={cover.src} alt={cover.alt[locale] ?? cover.alt.en} widths={[480, 800, 1200, 1920]} sizes="(max-width: 84rem) 90vw, 84rem" quality={78} loading="eager" fetchpriority="high" />
+        {p.sampleData && <p class="soft sample">{d.project.sample}</p>}
       </div>
     )}
 
@@ -83,13 +86,13 @@ const data = {
         const shots = s.shots.filter((id) => id !== p.cover || cover.kind === 'phone').map(shot);
         const phones = shots.length > 0 && shots.every((x) => x.kind === 'phone');
         return (
-          <section class:list={['part', { bare: !shots.length }]}>
+          <section class:list={['part', { bare: !shots.length, big: s.big }]}>
             <div class="say"><h2>{s.title}</h2><p>{s.text}</p></div>
             {shots.length > 0 && (
-              <div class:list={['show', { phones }]}>
+              <div class:list={['show', { phones, small: shots[0].src.width < 400 }]}>
                 {shots.map((x) => phones
                   ? <Image src={x.src} alt={x.alt[locale] ?? x.alt.en} widths={[Math.min(320, x.src.width), Math.min(640, x.src.width)]} sizes="(max-width: 56rem) 30vw, 17rem" quality={82} loading="lazy" />
-                  : <Image src={x.src} alt={x.alt[locale] ?? x.alt.en} widths={[480, 800, 1200, 1600]} sizes="(max-width: 56rem) 90vw, 52vw" quality={76} loading="lazy" />)}
+                  : <Image src={x.src} alt={x.alt[locale] ?? x.alt.en} widths={[480, 800, 1200, 1600]} sizes={s.big ? '(max-width: 84rem) 90vw, 84rem' : '(max-width: 56rem) 90vw, 52vw'} quality={76} loading="lazy" />)}
               </div>
             )}
           </section>
@@ -98,31 +101,35 @@ const data = {
       {story.learned && (
         <section class="part bare"><div class="say"><h2>{d.project.learned}</h2><p>{story.learned}</p></div></section>
       )}
-      {p.sampleData && <p class="soft sample">{d.project.sample}</p>}
     </div>
 
     <nav class="next wrap" aria-label={d.project.next}>
       <p class="soft">{d.project.next}</p>
-      <p class="big"><a href={workPath(locale, next.id)}>{next.data.name}</a></p>
+      <p class="name"><a href={workPath(locale, next.id)} data-bob>{next.data.name}</a></p>
       <p>{storyOf(next, locale).line}</p>
       <p class="all"><a href={homePath(locale, '#work')}>{d.project.back}</a></p>
     </nav>
   </article>
 </Page>
 
+<script>
+  import '../../../scripts/bob';
+</script>
+
 <style>
-  .head { background: var(--sky); padding-top: clamp(7.5rem, 17vh, 11rem); isolation: isolate; }
-  h1 { font-size: clamp(4rem, 17vw, 15rem); line-height: 0.86; letter-spacing: -0.05em; margin-bottom: calc(-1 * clamp(2.6rem, 4.6vw, 4.5rem)); position: relative; z-index: -1; }
-  h1.long { font-size: clamp(3rem, 11.2vw, 10.5rem); line-height: 0.92; }
+  .head { background: var(--sky); padding-top: clamp(8.5rem, 17vh, 11rem); isolation: isolate; --water: clamp(2.5rem, 8vw, 7.5rem); }
+  h1 { font-size: clamp(3.4rem, 17vw, 15rem); line-height: 0.9; letter-spacing: -0.02em; margin-bottom: calc(var(--water) * -0.36 - 0.12em); position: relative; z-index: -1; }
+  h1.long { font-size: clamp(2rem, 8.9vw, 10rem); white-space: nowrap; }
   .deep { background: var(--silt-deep); margin-top: -1px; padding-block: clamp(1.25rem, 2.5vw, 2.25rem) clamp(3rem, 6vw, 5rem); }
   .deep.tucked { padding-bottom: clamp(8rem, 24vw, 21rem); }
-  .line { grid-column: 1 / span 6; font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2.1rem); line-height: 1.3; font-weight: 500; }
+  .what { grid-column: 1 / span 6; }
+  .line { font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2.1rem); line-height: 1.3; font-weight: 500; }
   dl { grid-column: 8 / -1; display: grid; gap: 0.7rem; font-size: 1rem; line-height: 1.45; }
   dl div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; }
   dt { color: var(--on-silt-soft); }
-  .actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
 
-  .cover { margin-top: calc(-1 * clamp(6.5rem, 21vw, 18.5rem)); }
+  .cover { margin-top: calc(-1 * clamp(6.5rem, 21vw, 18.5rem)); position: relative; }
   .cover img { width: 100%; border-radius: 12px; }
 
   .intro { padding-top: clamp(3rem, 6vw, 5.5rem); }
@@ -138,18 +145,29 @@ const data = {
   .show.phones { display: flex; justify-content: flex-start; gap: clamp(0.6rem, 1.6vw, 1.5rem); }
   .show.phones img { width: auto; flex: 0 1 auto; min-width: 0; max-width: 17rem; border: 1px solid var(--rule); border-radius: clamp(10px, 1.6vw, 22px); height: auto; align-self: flex-start; }
   .bare .say { grid-column: 1 / span 7; }
-  .sample { font-size: 1rem; }
+  .sample { font-size: 1rem; margin-top: 0.8rem; }
+  .small.phones img { max-width: 200px; }
+  /* One picture per project gets the whole width */
+  .big .say { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: baseline; }
+  .big .say h2 { grid-column: 1 / span 5; }
+  .big .say p { grid-column: 6 / span 6; margin: 0; }
+  .big .show { grid-column: 1 / -1; margin-top: clamp(1.75rem, 3vw, 2.75rem); }
 
   .next { padding-top: var(--section); }
-  .big { font: 850 clamp(2.6rem, 7vw, 6rem)/1 var(--display); letter-spacing: -0.04em; margin-block: 0.4rem 0.9rem; }
-  .big a { color: inherit; text-decoration: none; }
-  .big a:hover { text-decoration: underline; text-decoration-thickness: 0.07em; text-decoration-color: var(--guara); }
+  .name { font: 850 clamp(2.6rem, 7vw, 6rem)/1 var(--display); letter-spacing: -0.02em; margin-block: 0.4rem 0.9rem; }
+  .name a { color: inherit; text-decoration: none; }
+  .name a:hover { text-decoration: underline; text-decoration-thickness: 0.07em; text-decoration-color: var(--guara); }
   .all { margin-top: 1.25rem; }
 
   @media (max-width: 56rem) {
-    .line, dl, .intro .lead { grid-column: 1 / -1; }
+    .what, dl, .intro .lead { grid-column: 1 / -1; }
     dl { margin-top: 1.75rem; }
-    .part { display: block; }
+    .part, .big .say { display: block; }
+    .big .say p { margin-top: 1rem; }
     .show { margin-top: 1.75rem; }
+  }
+  /* Phones have room for a long name on two lines */
+  @media (max-width: 44rem) {
+    h1.long { font-size: 15.5vw; white-space: normal; max-width: min-content; box-sizing: content-box; }
   }
 </style>

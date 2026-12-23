@@ -48,6 +48,7 @@ text:
           A club can have a member in Lisbon and another in São Paulo. Each of them sees the meeting in their own time, on
           the site and in the reminder.
         shots: [clubs]
+        big: true
   pt:
     line: Um clube do livro, só que de videogame.
     intro: >-
@@ -68,3 +69,4 @@ text:
           Um clube pode ter gente em Lisboa e em São Paulo. Cada pessoa vê o encontro no próprio horário, no site e no
           lembrete.
         shots: [clubs]
+        big: true

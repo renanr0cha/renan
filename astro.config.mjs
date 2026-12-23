@@ -16,6 +16,8 @@ export default defineConfig({
   // can say 'self' and nothing else.
   build: { format: 'directory', inlineStylesheets: 'never' },
   vite: { build: { assetsInlineLimit: 0 } },
+  // The highlighter writes colours into style attributes, which the policy forbids
+  markdown: { syntaxHighlight: false },
   devToolbar: { enabled: false },
   integrations: [
     sitemap({

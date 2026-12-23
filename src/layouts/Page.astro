@@ -1,5 +1,5 @@
 ---
-import '../styles/global.css';
+import styles from '../styles/global.css?url';
 import heptaSlab from '../assets/fonts/hepta-slab-600-900.woff2?url';
 import radioCanada from '../assets/fonts/radio-canada-300-700.woff2?url';
 import { DEFAULT_LOCALE, at, feedPath, t, type Locale } from '../i18n';
@@ -21,7 +21,7 @@ interface Props {
 const { locale, title, description, alternates, preview, data, wave = false } = Astro.props;
 const d = t(locale);
 const full = (path: string) => new URL(path, Astro.site).href;
-const image = full(at(preview ?? `/og/${locale}.png`));
+const image = full(at(preview ?? `/og/${locale}.jpg`));
 const hasNotes = (await notesIn(locale)).length > 0;
 
 // The same rules as the server's header, for places where headers cannot be set (GitHub Pages)
@@ -32,6 +32,8 @@ const csp = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 's
 <html lang={d.lang} data-wave={wave ? '' : undefined}>
   <head>
     <meta charset="utf-8" />
+    {/* First in line: Chrome drops the page transition if it meets a script before the rule that asks for one */}
+    <link rel="stylesheet" href={styles} />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={csp} />}
     <title>{title}</title>

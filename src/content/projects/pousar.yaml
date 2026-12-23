@@ -71,6 +71,7 @@ text:
           On the website, one sample application is drawn as 231 lines, one per day. On eleven of them something
           happens. You scroll through the other 220, which is the point.
         shots: [days]
+        big: true
       - title: It asks for very little
         text: >-
           No name, no application number. Sharing your dates is a question with nothing selected in advance, and the
@@ -100,6 +101,7 @@ text:
           No site, um processo de exemplo está desenhado em 231 linhas, uma por dia. Em onze delas acontece alguma
           coisa. As outras 220 você atravessa rolando a página, e a ideia é essa.
         shots: [days]
+        big: true
       - title: Ele pede muito pouco
         text: >-
           Nem nome nem número do processo. Compartilhar as datas é uma pergunta sem nada marcado de antemão, e dá para
