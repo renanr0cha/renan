@@ -1,0 +1,41 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import { LOCALES, homePath, localeParam, notePath, t, type Locale } from '../../../i18n';
+import { noteSlug, notesIn } from '../../../lib/content';
+import Page from '../../../layouts/Page.astro';
+
+// No notes, no pages: this file does nothing until the first text is published
+export const getStaticPaths = (async () => {
+  const pages = await Promise.all(
+    LOCALES.map(async (locale) => (await notesIn(locale)).map((note) => ({ params: { locale: localeParam(locale), slug: noteSlug(note.id) }, props: { locale, note } }))),
+  );
+  return pages.flat();
+}) satisfies GetStaticPaths;
+
+const { note } = Astro.props;
+const locale: Locale = Astro.props.locale;
+const d = t(locale);
+const { Content } = await render(note);
+const slug = noteSlug(note.id);
+const alternates: Partial<Record<Locale, string>> = {};
+for (const l of LOCALES) if ((await notesIn(l)).some((n) => noteSlug(n.id) === slug)) alternates[l] = notePath(l, slug);
+const date = note.data.date;
+---
+
+<Page locale={locale} title={note.data.title} description={note.data.description} alternates={alternates}>
+  <article class="note wrap">
+    <h1>{note.data.title}</h1>
+    <p class="soft"><time datetime={date.toISOString().slice(0, 10)}>{new Intl.DateTimeFormat(d.lang, { dateStyle: 'long', timeZone: 'UTC' }).format(date)}</time></p>
+    <div class="text"><Content /></div>
+    <p><a href={homePath(locale)}>{d.notes.back}</a></p>
+  </article>
+</Page>
+
+<style>
+  .note { padding-top: clamp(8rem, 18vh, 12rem); }
+  h1 { font-size: clamp(2.4rem, 6vw, 5rem); max-width: 16em; margin-bottom: 1.25rem; }
+  .text { max-width: 40rem; margin-block: 3rem; }
+  .text :global(* + *) { margin-top: 1.1em; }
+  .text :global(h2) { font-size: 1.9rem; margin-top: 2em; }
+</style>

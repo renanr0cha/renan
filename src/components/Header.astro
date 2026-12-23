@@ -1,0 +1,68 @@
+---
+import { LOCALES, homePath, t, type Locale } from '../i18n';
+import { person } from '../config/site';
+import Mark from './Mark.astro';
+
+interface Props { locale: Locale; alternates: Partial<Record<Locale, string>> }
+const { locale, alternates } = Astro.props;
+const d = t(locale);
+---
+
+<header class="top wrap">
+  <a class="name" href={homePath(locale)} aria-label={d.nav.home}><Mark /><span>{person.name}</span></a>
+  <nav aria-label={d.nav.label}>
+    <a href={homePath(locale, '#work')}>{d.nav.work}</a>
+    <a href={homePath(locale, '#about')}>{d.nav.about}</a>
+    <a href={homePath(locale, '#contact')}>{d.nav.contact}</a>
+  </nav>
+  <div class="nav-tools">
+    {LOCALES.filter((l) => l !== locale && alternates[l]).map((l) => (
+      <a class="language" href={alternates[l]} hreflang={t(l).lang} lang={t(l).lang}>{t(l).languageName}</a>
+    ))}
+    <button class="theme" type="button" data-theme-button data-dark={d.nav.toDark} data-light={d.nav.toLight} aria-label={d.nav.toDark}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="disc" cx="12" cy="12" r="8" /><path class="shade" d="M12 4a8 8 0 0 1 0 16a11 11 0 0 0 0-16Z" /></svg>
+    </button>
+  </div>
+</header>
+
+<script>
+  const root = document.documentElement;
+  const button = document.querySelector<HTMLButtonElement>('[data-theme-button]');
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const dark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : system.matches);
+  const label = () => button?.setAttribute('aria-label', (dark() ? button.dataset.light : button.dataset.dark)!);
+  button?.addEventListener('click', () => {
+    const next = dark() ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch { /* private windows may refuse */ }
+    label();
+  });
+  system.addEventListener('change', label);
+  label();
+</script>
+
+<style>
+  .top {
+    position: absolute; inset: 0 0 auto; z-index: 10;
+    display: flex; align-items: center; gap: 0.25rem 1.75rem; padding-block: 1.15rem; font-weight: 500;
+  }
+  .top a { color: inherit; text-decoration: none; padding-block: 0.6rem; }
+  .top a:hover { text-decoration: underline; }
+  .name { display: flex; align-items: center; gap: 0.8rem; margin-right: auto; font: 800 1.15rem/1 var(--display); letter-spacing: -0.02em; }
+  nav { display: flex; gap: 1.75rem; }
+  .nav-tools { display: flex; align-items: center; gap: 0.75rem; }
+  .theme { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-right: -0.7rem; background: none; border: 0; border-radius: 50%; cursor: pointer; }
+  .theme svg { width: 1.6rem; }
+  .disc { fill: none; stroke: currentColor; stroke-width: 2; }
+  .shade { fill: currentColor; }
+  .name span { white-space: nowrap; }
+  /* Phones: name and colours on the first row, places and language on the second */
+  @media (max-width: 44rem) {
+    .top { flex-wrap: wrap; gap: 0 1rem; padding-block: 0.6rem; }
+    .nav-tools { display: contents; }
+    .name { font-size: 1.05rem; gap: 0.6rem; }
+    nav { order: 3; gap: 1.4rem; margin-right: auto; }
+    .language { order: 4; }
+    .name { flex: 1 1 60%; }
+  }
+</style>

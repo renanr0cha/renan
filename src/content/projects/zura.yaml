@@ -1,0 +1,70 @@
+name: Zura
+order: 6
+group: leisure
+status: live
+platform:
+  en: Any browser
+  pt: Qualquer navegador
+built: [Next.js, React, TypeScript, Tailwind CSS, Prisma, PostgreSQL]
+url: https://zura.northedge.app/
+cover: top
+shots:
+  - id: top
+    src: ../../assets/work/zura-top.webp
+    kind: page
+    alt:
+      en: "The Zura website: A book club, but for video games. A shelf of tall books stands like houses at night, with a player in each lit window."
+      pt: "O site do Zura: “A book club, but for video games”. Uma estante de livros altos parece uma rua à noite, com um jogador em cada janela acesa."
+  - id: ribbon
+    src: ../../assets/work/zura-ribbon.webp
+    kind: page
+    alt:
+      en: A bookmark ribbon that slides along a closed book to set how much of the story may be discussed.
+      pt: Uma fita de marcar página que desliza por um livro fechado e define quanto da história pode ser comentado.
+  - id: clubs
+    src: ../../assets/work/zura-clubs.webp
+    kind: page
+    alt:
+      en: An open book tells of four friends in Lisbon, Berlin, Toronto and São Paulo, with a window showing the hour in each city.
+      pt: Um livro aberto conta a história de quatro amigos em Lisboa, Berlim, Toronto e São Paulo, com uma janela mostrando a hora em cada cidade.
+text:
+  en:
+    line: A book club, but for video games.
+    intro: >-
+      A small group plays the same game at home, meets to talk about it, then votes on the next one. Zura looks after what
+      a group chat forgets: the date, the spoiler rule and the vote.
+    sections:
+      - title: How much may be said
+        text: >-
+          The host picks one of four spoiler rules for each meeting, and the discussion questions follow it. A comment
+          marked as a spoiler stays shut until you open it.
+        shots: [ribbon]
+      - title: Being behind is allowed
+        text: >-
+          A meeting can aim for a checkpoint instead of the ending. If you’re late, you mark yourself as behind and come
+          anyway. The group knows, and nobody had to ask.
+      - title: One meeting, everyone’s own clock
+        text: >-
+          A club can have a member in Lisbon and another in São Paulo. Each of them sees the meeting in their own time, on
+          the site and in the reminder.
+        shots: [clubs]
+  pt:
+    line: Um clube do livro, só que de videogame.
+    intro: >-
+      Um grupo pequeno joga o mesmo jogo em casa, se encontra para conversar e vota no próximo. O Zura cuida do que o
+      grupo no WhatsApp esquece: a data, a regra de spoiler e a votação.
+    sections:
+      - title: Quanto pode ser dito
+        text: >-
+          Quem organiza escolhe uma de quatro regras de spoiler para cada encontro, e as perguntas da conversa seguem a
+          regra. Um comentário marcado como spoiler fica fechado até você abrir.
+        shots: [ribbon]
+      - title: Pode atrasar
+        text: >-
+          O encontro pode ter como meta um ponto da história em vez do final. Se você ficou para trás, é só marcar e
+          aparecer mesmo assim. O grupo fica sabendo sem ninguém precisar perguntar.
+      - title: Um encontro, o relógio de cada um
+        text: >-
+          Um clube pode ter gente em Lisboa e em São Paulo. Cada pessoa vê o encontro no próprio horário, no site e no
+          lembrete.
+        shots: [clubs]

@@ -1,0 +1,153 @@
+---
+import { LOCALES, homePath, t, type Locale } from '../i18n';
+import { waterPath } from '../lib/bore';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const d = t(locale);
+// The other language is what the wave washes away
+const other = LOCALES.find((l) => l !== locale)!;
+
+const layers = [
+  { kind: 'old', lang: t(other).lang, lines: t(other).hero.lines },
+  { kind: 'fresh', lang: d.lang, lines: d.hero.lines },
+];
+
+// The river before any script runs, for a drawing 1440 wide. The script redraws it to fit.
+const still = [286, 482, 482, 556].map((level, i) => ({ width: 1440, front: 60 + i * 26, length: 330 + i * 18, rise: 28 - i * 3, level }));
+const bands = ['far', 'near', 'low', 'deep'];
+---
+
+<section class="hero" aria-labelledby="headline">
+  <h1 class="sr-only" id="headline">{d.hero.lines.join(' ')}</h1>
+
+  <div class="stage" data-stage data-values={JSON.stringify(d.hero.waveValue)}>
+    {bands.map((name, i) => (
+      <svg class:list={['water', name]} data-band={i} viewBox="0 0 1440 620" preserveAspectRatio="none" aria-hidden="true">
+        <path class="body" d={waterPath(still[i], 622, 24)} />
+        <path class="foam" d="" />
+        {[1, 2].map((n) => <path class="line" d={waterPath({ ...still[i], level: still[i].level + n * 16, rise: still[i].rise * (0.72 - n * 0.2) }, undefined, 24)} />)}
+      </svg>
+    ))}
+    {d.hero.lines.map((_, i) => (
+      <div class={`row row-${i}`} data-row={i} aria-hidden="true">
+        {layers.map((layer) => (
+          <span class:list={['words', layer.kind]} data-words={layer.kind} lang={layer.lang}>
+            {/* On wide screens the third piece stands behind the second, so it needs its width */}
+            {i === 2 && <span class="spacer">{layer.lines[1]}<span class="gap"></span></span>}
+            {layer.lines[i].split('').map((c) => (c === ' ' ? <span class="gap"></span> : <span data-l>{c}</span>))}
+          </span>
+        ))}
+      </div>
+    ))}
+    <input class="sr-only slider" type="range" min="0" max="100" value="2" aria-label={d.hero.waveLabel} aria-valuetext={d.hero.waveValue[0]} />
+    <div class="buoy" data-buoy>
+      <svg viewBox="-22 -34 44 52" aria-hidden="true">
+        <path class="mast" d="M0-31V-12" />
+        <path class="hull" d="M-8.5-14H8.5L15 4C15 12 8 15 0 15S-15 12-15 4Z" />
+        <path class="stripe" d="M-12-4.5H12L14.2 1.6H-14.2Z" />
+      </svg>
+    </div>
+  </div>
+
+  <div class="deck on-silt wrap">
+    <div class="grid">
+      <div class="intro">
+        <p class="lead">{d.hero.intro}</p>
+        <p class="actions">
+          <a class="button" href={homePath(locale, '#work')}>{d.hero.toWork}</a>
+          <a class="button quiet" href={homePath(locale, '#contact')}>{d.hero.toContact}</a>
+        </p>
+      </div>
+      <div class="note">
+        <p class="soft">{d.hero.waveNote}</p>
+        <button class="again" type="button" data-again>{d.hero.waveAgain}</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/hero';
+</script>
+
+<style>
+  .hero { position: relative; background: var(--sky); }
+
+  /* --f is the size of the letters: as wide as the longest line allows,
+     and never so tall that the text below is pushed off the first screen.
+     --step is the distance between lines, --feet how far down a line its letters stand. */
+  .stage {
+    --f: min(12.9vw, 23.5svh, 15.5rem);
+    --step: 1.05;
+    --rows: 2;
+    --feet: 0.815;
+    --last: calc(var(--top) + var(--f) * (var(--step) * (var(--rows) - 1) + var(--feet)));
+    position: relative; overflow: clip;
+    font: 850 var(--f)/1 var(--display); letter-spacing: -0.022em;
+    --top: clamp(5.75rem, 13.5svh, 9rem);
+    height: calc(var(--last) + var(--f) * 0.72);
+    padding-left: var(--margin);
+    cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  }
+  .stage.held { cursor: grabbing; }
+
+  .water { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .far { --w: var(--silt-far); --l: #ffffff66; z-index: 0; }
+  .near { --w: var(--silt-near); --l: #ffffff3d; z-index: 2; }
+  .low { display: none; --w: var(--silt-low); --l: #ffffff33; z-index: 4; }
+  .deep { --w: var(--silt-deep); --l: #ffffff26; z-index: 6; }
+  .body { fill: var(--w); }
+  .far .body, .near .body, .low .body { fill-opacity: 0.93; }
+  .foam { fill: var(--foam); }
+  .line { fill: none; stroke: var(--l); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+
+  .row { position: absolute; left: var(--margin); white-space: nowrap; color: var(--ink); }
+  .row-0 { top: var(--top); z-index: 1; }
+  .row-1, .row-2 { top: calc(var(--top) + var(--f) * var(--step)); z-index: 3; }
+  .words { position: absolute; left: 0; top: 0; }
+  .words > span { display: inline-block; transform-origin: 50% 85%; }
+  .words .gap { display: inline-block; width: 0.27em; }
+  .words .spacer { visibility: hidden; }
+  .old { visibility: hidden; }
+  :global([data-wave='waiting']) .old { visibility: visible; }
+  :global([data-wave='waiting']) .fresh { visibility: hidden; }
+
+  .buoy {
+    position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 7; transform: translate(4vw, calc(var(--last) + var(--f) * 0.36));
+    touch-action: none; cursor: grab;
+  }
+  .buoy svg {
+    --s: clamp(46px, 0.34em, 74px);
+    position: absolute; left: calc(var(--s) / -2); top: calc(var(--s) * -0.78); width: var(--s); height: calc(var(--s) * 1.18);
+    max-width: none; overflow: visible;
+  }
+  .hull { fill: var(--guara); }
+  .stripe { fill: var(--foam); }
+  .mast { stroke: var(--guara); stroke-width: 3.5; stroke-linecap: round; }
+  .slider:focus-visible + .buoy svg { outline: 3px solid var(--on-silt); outline-offset: 5px; border-radius: 6px; }
+  /* Without a script there is nothing to drag */
+  :global(html:not(.js)) :is(.buoy, .again, .slider) { display: none; }
+
+  .deck { background: var(--silt-deep); padding-block: clamp(1rem, 2.5svh, 2.25rem) clamp(3rem, 7svh, 5rem); margin-top: -1px; }
+  .intro { grid-column: 1 / span 7; }
+  .note { grid-column: 9 / -1; font-size: 1rem; line-height: 1.5; padding-top: 0.3rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.6rem; }
+  .again {
+    margin-top: 0.4rem; padding: 0.55rem 0; min-height: 2.75rem; background: none; border: 0; cursor: pointer;
+    font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 0.08em;
+  }
+  .again:hover { text-decoration-thickness: 0.16em; }
+
+  @media (max-width: 56rem) {
+    .intro, .note { grid-column: 1 / -1; }
+    .note { margin-top: 2.25rem; max-width: 34rem; }
+  }
+  /* Phones: three lines, three waters */
+  @media (max-width: 44rem) {
+    .stage { --rows: 3; --step: 0.98; --f: min(22.5vw, 17svh); --top: 8.1rem; }
+    .low { display: block; }
+    .row-2 { top: calc(var(--top) + var(--f) * var(--step) * 2); z-index: 5; }
+    .words .spacer { display: none; }
+  }
+</style>

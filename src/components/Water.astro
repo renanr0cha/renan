@@ -1,0 +1,17 @@
+---
+/** A strip of still river, drawn once at build time. Decorative. */
+import { waterPath } from '../lib/bore';
+interface Props { height?: number; front?: number; length?: number; rise?: number; tone?: 'near' | 'deep' }
+const { height = 120, front = -260, length = 420, rise = 26, tone = 'deep' } = Astro.props;
+const w = { width: 1600, front, length, rise, level: height * 0.62 };
+---
+<svg class:list={['water', tone]} viewBox={`0 0 1600 ${height}`} preserveAspectRatio="none" aria-hidden="true">
+  <path class="body" d={waterPath(w, height + 1, 16)} />
+  {[1, 2].map((n) => <path class="line" d={waterPath({ ...w, level: w.level + n * 13, rise: rise * (0.75 - n * 0.2), front: front + n * 26 }, undefined, 16)} />)}
+</svg>
+<style>
+  .water { width: 100%; height: clamp(4.5rem, 8vw, 7.5rem); }
+  .deep .body { fill: var(--silt-deep); }
+  .near .body { fill: var(--silt-near); }
+  .line { fill: none; stroke: #ffffff2e; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+</style>

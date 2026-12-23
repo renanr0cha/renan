@@ -1,0 +1,156 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { LOCALES, homePath, localeParam, notePath, feedPath, t, workPath, type Locale } from '../../i18n';
+import { allProjects, noteSlug, notesIn } from '../../lib/content';
+import { person } from '../../config/site';
+import Page from '../../layouts/Page.astro';
+import Hero from '../../components/Hero.astro';
+import Entry from '../../components/Entry.astro';
+import About from '../../components/About.astro';
+
+export const getStaticPaths = (() => LOCALES.map((locale) => ({ params: { locale: localeParam(locale) }, props: { locale } }))) satisfies GetStaticPaths;
+
+const { locale } = Astro.props as { locale: Locale };
+const d = t(locale);
+const projects = await allProjects();
+const project = (id: string) => {
+  const found = projects.find((p) => p.id === id);
+  if (!found) throw new Error(`No project "${id}" in src/content/projects`);
+  return found;
+};
+const notes = await notesIn(locale);
+const alternates = Object.fromEntries(LOCALES.map((l) => [l, homePath(l)]));
+const day = new Intl.DateTimeFormat(d.lang, { dateStyle: 'long', timeZone: 'UTC' });
+
+const home = new URL(homePath('en'), Astro.site).href;
+const data = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${home}#renan`,
+      name: person.name,
+      url: home,
+      jobTitle: d.meta.role,
+      description: d.meta.description,
+      email: `mailto:${person.email}`,
+      nationality: { '@type': 'Country', name: 'Brazil' },
+      worksFor: { '@type': 'Organization', name: person.job.name, url: person.job.url },
+      sameAs: person.links.map((l) => l.url),
+    },
+    { '@type': 'WebSite', name: person.name, url: new URL(homePath(locale), Astro.site).href, inLanguage: d.lang, author: { '@id': `${home}#renan` } },
+  ],
+};
+---
+
+<Page locale={locale} title={d.meta.title} description={d.meta.description} alternates={alternates} data={data} wave>
+  <Hero locale={locale} />
+
+  <section id="work" class="work wrap" aria-labelledby="work-title">
+    <div class="opening">
+      <h2 id="work-title">{d.work.title}</h2>
+      <p class="lead soft">{d.work.text}</p>
+    </div>
+
+    <section class="group" aria-labelledby="g-canada">
+      <header><h3 id="g-canada">{d.work.groups.canada.title}</h3><p class="soft">{d.work.groups.canada.text}</p></header>
+      <Entry project={project('pousar')} locale={locale} layout="wide" />
+      <div class="pair">
+        <Entry project={project('radis')} locale={locale} layout="half" />
+        <Entry project={project('remynd')} locale={locale} layout="half" />
+      </div>
+      <Entry project={project('events-moncton')} locale={locale} layout="side" />
+    </section>
+
+    <section class="group" aria-labelledby="g-leisure">
+      <header><h3 id="g-leisure">{d.work.groups.leisure.title}</h3><p class="soft">{d.work.groups.leisure.text}</p></header>
+      <Entry project={project('vagante')} locale={locale} layout="wide" flip />
+      <div class="pair">
+        <Entry project={project('typing-royale')} locale={locale} layout="half" />
+        <Entry project={project('zura')} locale={locale} layout="half" />
+      </div>
+    </section>
+
+    <section class="group" aria-labelledby="g-children">
+      <header><h3 id="g-children">{d.work.groups.children.title}</h3><p class="soft">{d.work.groups.children.text}</p></header>
+      <Entry project={project('bobbin')} locale={locale} layout="wide" />
+      <Entry project={project('princess-learning')} locale={locale} layout="side" />
+    </section>
+
+    <section class="group" aria-labelledby="g-health">
+      <header><h3 id="g-health">{d.work.groups.health.title}</h3><p class="soft">{d.work.groups.health.text}</p></header>
+      <Entry project={project('reviver')} locale={locale} layout="phones" />
+    </section>
+  </section>
+
+  <section class="does wrap" aria-labelledby="does-title">
+    <div class="opening">
+      <h2 id="does-title">{d.does.title}</h2>
+      <p class="lead soft">{d.does.text}</p>
+    </div>
+    <dl>
+      {d.does.items.map((item) => (
+        <div>
+          <dt>{item.title}</dt>
+          <dd>
+            <p>{item.text}</p>
+            <p class="see">{d.does.see} <a href={workPath(locale, item.slug)}>{project(item.slug).data.name}</a></p>
+          </dd>
+        </div>
+      ))}
+      <div>
+        <dt>{d.open.title}</dt>
+        <dd>
+          <p>{d.open.text}</p>
+          <p class="see"><a href="https://github.com/brunocroh/bolhadev.chat/pull/43">{d.open.link}</a></p>
+        </dd>
+      </div>
+    </dl>
+  </section>
+
+  <About locale={locale} />
+
+  {notes.length > 0 && (
+    <section class="notes wrap" aria-labelledby="notes-title">
+      <h2 id="notes-title">{d.notes.title}</h2>
+      <ul>
+        {notes.map((n) => (
+          <li>
+            <a href={notePath(locale, noteSlug(n.id))}>{n.data.title}</a>
+            <p>{n.data.description}</p>
+            <time class="soft" datetime={n.data.date.toISOString().slice(0, 10)}>{day.format(n.data.date)}</time>
+          </li>
+        ))}
+      </ul>
+      <p><a href={feedPath(locale)}>{d.notes.feed}</a></p>
+    </section>
+  )}
+</Page>
+
+<style>
+  .work, .does, .notes { padding-top: var(--section); }
+  .opening { max-width: 46rem; }
+  .opening .lead { margin-top: 1.25rem; }
+
+  .group { padding-top: clamp(4rem, 8vw, 7.5rem); display: grid; gap: clamp(3rem, 6vw, 5.5rem); }
+  .group header { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: baseline; border-top: 3px solid var(--ink); padding-top: 1.1rem; margin-bottom: clamp(-2.5rem, -3vw, -1.5rem); }
+  .group h3 { grid-column: 1 / span 5; font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.9rem); }
+  .group header p { grid-column: 6 / -1; max-width: 38rem; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(3rem, 6vw, 5.5rem) var(--gap); }
+
+  dl { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+  dl > div { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); padding-block: clamp(1.5rem, 2.6vw, 2.25rem); border-top: 1px solid var(--rule); }
+  dt { grid-column: 1 / span 5; font: 800 clamp(1.4rem, 1.15rem + 1vw, 2rem)/1.1 var(--display); letter-spacing: -0.025em; }
+  dd { grid-column: 6 / span 6; }
+  .see { margin-top: 0.5rem; }
+
+  .notes ul { margin-block: 2rem; }
+  .notes li { padding-block: 1.25rem; border-top: 1px solid var(--rule); max-width: 46rem; }
+  .notes li a { font: 750 1.5rem/1.2 var(--display); }
+
+  @media (max-width: 56rem) {
+    .group header, .pair, dl > div { display: block; }
+    .group header p, dd { margin-top: 0.6rem; }
+    .pair > :global(* + *) { margin-top: clamp(3rem, 6vw, 5.5rem); }
+  }
+</style>

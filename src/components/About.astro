@@ -1,0 +1,61 @@
+---
+import { Image } from 'astro:assets';
+import { pick, t, type Locale } from '../i18n';
+import { person, type Job } from '../config/site';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const d = t(locale);
+
+const links: Record<string, { name: string; url: string }> = { job: person.job, studio: person.studio };
+/** Turns "{job}" in a text into a link */
+const parts = (text: string) => text.split(/(\{\w+\})/).map((s) => links[s.slice(1, -1)] ?? s);
+const lists: [string, Job[]][] = [[d.about.experience, person.experience], [d.about.education, person.education]];
+---
+
+<section id="about" class="about wrap" aria-labelledby="about-title">
+  <h2 id="about-title">{d.about.title}</h2>
+  <div class="grid">
+    <div class="story">
+      {d.about.paragraphs.map((p) => <p class="lead">{p}</p>)}
+    </div>
+    <div class="more">
+      {person.portrait && <Image class="portrait" src={person.portrait.src} alt={pick(person.portrait.alt, locale)} width={640} loading="lazy" />}
+      {d.about.more.map((text) => (
+        <p>{parts(text).map((s) => (typeof s === 'string' ? s : <a href={s.url}>{s.name}</a>))}</p>
+      ))}
+    </div>
+  </div>
+  {lists.filter(([, jobs]) => jobs.length > 0).map(([title, jobs]) => (
+    <div class="jobs">
+      <h3>{title}</h3>
+      <ol>
+        {jobs.map((job) => (
+          <li>
+            <span class="soft">{job.from} – {job.to ?? d.about.now}</span>
+            <div>
+              <strong>{pick(job.title, locale)}</strong>, {job.url ? <a href={job.url}>{job.place}</a> : job.place}
+              {job.text && <p>{pick(job.text, locale)}</p>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  ))}
+</section>
+
+<style>
+  .about { padding-top: var(--section); }
+  .grid { margin-top: clamp(1.75rem, 3vw, 2.75rem); row-gap: 2.5rem; }
+  .story { grid-column: 1 / span 7; }
+  .more { grid-column: 9 / -1; padding-top: 0.3rem; }
+  p + p { margin-top: 1em; }
+  .portrait { border-radius: 10px; margin-bottom: 1.5rem; }
+  .jobs { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+  .jobs h3 { font-size: 1.6rem; }
+  .jobs li { display: grid; grid-template-columns: 11rem 1fr; gap: var(--gap); padding-block: 1.1rem; border-top: 1px solid var(--rule); margin-top: 1rem; }
+  @media (max-width: 56rem) {
+    .story, .more { grid-column: 1 / -1; }
+    .jobs li { display: block; }
+  }
+</style>

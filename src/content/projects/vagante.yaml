@@ -1,0 +1,85 @@
+name: Vagante
+order: 5
+group: leisure
+status: live
+statusNote:
+  en: New accounts are closed for now, but the sample trip is open to everyone.
+  pt: Novas contas estão fechadas por enquanto, mas a viagem de exemplo está aberta a todos.
+platform:
+  en: Any browser, with an extension for Chrome, Edge, Brave and Arc
+  pt: Qualquer navegador, com uma extensão para Chrome, Edge, Brave e Arc
+built: [Next.js, React, TypeScript, Drizzle, PostgreSQL, Claude]
+url: https://vagante.northedge.app/
+cover: top
+shots:
+  - id: top
+    src: ../../assets/work/vagante-top.webp
+    kind: page
+    alt:
+      en: "The Vagante website, pink and dark red: Turn a pile of bookings into a trip. A stack of tickets becomes a calendar from Lisbon to Porto with one night marked as empty."
+      pt: "O site do Vagante, rosa e vinho: “Turn a pile of bookings into a trip”. Uma pilha de passagens vira um calendário de Lisboa ao Porto, com uma noite marcada como vazia."
+  - id: days
+    src: ../../assets/work/vagante-days.webp
+    kind: page
+    alt:
+      en: The trip’s calendar with one day open, over a drawn map of the Portuguese coast.
+      pt: O calendário da viagem com um dia aberto, sobre um mapa desenhado da costa de Portugal.
+  - id: night
+    src: ../../assets/work/vagante-night.webp
+    kind: page
+    alt:
+      en: A street of seven houses at night, one for each night of the trip. One house is only a dotted outline.
+      pt: Uma rua com sete casas à noite, uma para cada noite da viagem. Uma delas é só um contorno pontilhado.
+  - id: maps
+    src: ../../assets/work/vagante-maps.webp
+    kind: page
+    alt:
+      en: The browser extension beside a map, adding a market to a day of the trip.
+      pt: A extensão do navegador ao lado de um mapa, adicionando um mercado a um dia da viagem.
+text:
+  en:
+    line: Drop in your booking emails and get a trip back.
+    intro: >-
+      The flight is in one email, the hotel in another, and the train ticket is in a language you don’t read. Vagante
+      reads the PDFs and emails, finds the dates, times and codes, and puts each booking on the right day.
+    sections:
+      - title: Claude reads, you check
+        text: >-
+          Claude, the AI model from Anthropic, picks the booking details out of the text. It can be wrong, so nothing
+          joins a trip until you have looked at it. The app asks before anything is sent, and you can always type a
+          booking in yourself.
+        shots: [days]
+      - title: The night with nowhere to sleep
+        text: >-
+          Seven nights, six emails, and one gap that’s easy to miss. Vagante doesn’t sell rooms. It points at the empty
+          night and goes quiet as soon as you’ve filled it. If a hotel cancels, add that email too, and its nights are
+          empty again.
+        shots: [night]
+      - title: Next to the map, where trips get planned
+        text: >-
+          A browser extension opens your trip beside Google Maps. Pick a place, pick a day, add it. It isn’t in the Chrome
+          Web Store yet.
+        shots: [maps]
+  pt:
+    line: Jogue os e-mails das reservas e receba uma viagem pronta.
+    intro: >-
+      O voo está em um e-mail, o hotel em outro, e a passagem de trem veio em uma língua que você não lê. O Vagante lê os
+      PDFs e e-mails, encontra datas, horários e códigos e coloca cada reserva no dia certo.
+    sections:
+      - title: O Claude lê, você confere
+        text: >-
+          O Claude, modelo de IA da Anthropic, tira os dados da reserva do meio do texto. Ele pode errar, então nada entra
+          na viagem antes de você olhar. O aplicativo pergunta antes de enviar qualquer coisa, e sempre dá para digitar a
+          reserva à mão.
+        shots: [days]
+      - title: A noite sem ter onde dormir
+        text: >-
+          Sete noites, seis e-mails e um buraco fácil de não ver. O Vagante não vende hospedagem. Ele aponta a noite vazia e
+          para de falar nisso assim que você resolve. Se o hotel cancelar, jogue esse e-mail lá também, e as noites voltam
+          a ficar vazias.
+        shots: [night]
+      - title: Ao lado do mapa, onde a viagem nasce
+        text: >-
+          Uma extensão abre a sua viagem ao lado do Google Maps. Escolha um lugar, escolha um dia, adicione. Ela ainda não
+          está na Chrome Web Store.
+        shots: [maps]

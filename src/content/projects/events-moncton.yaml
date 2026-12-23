@@ -1,0 +1,51 @@
+name: Events Moncton
+order: 4
+group: canada
+status: rebuilding
+platform:
+  en: Any browser
+  pt: Qualquer navegador
+built: [React, TypeScript, Vite, Tailwind CSS]
+code: https://github.com/renanr0cha/events-moncton
+sampleData: false
+cover: first
+shots:
+  - id: first
+    src: ../../assets/work/events-moncton-2024.webp
+    kind: page
+    alt:
+      en: "The first version, from June 2024: a title, a filter for free events, a month to choose and three event cards."
+      pt: "A primeira versão, de junho de 2024: um título, um filtro de eventos gratuitos, a escolha do mês e três cartões de eventos."
+text:
+  en:
+    line: What’s on in Greater Moncton, in one place.
+    intro: >-
+      When I arrived in Moncton I had a really hard time finding out what was happening in the city. The events are
+      spread over many different sources. This site brings them together, free and paid, with a link to the tickets or
+      the details.
+    sections:
+      - title: The first version
+        text: >-
+          I drew it in Figma and built it with React, Vite and Tailwind in 2024. The events were typed in by hand, which
+          was enough to test the layout: choose a month, choose free or paid, follow the link.
+        shots: [first]
+      - title: The version I’m building now
+        text: >-
+          Typing events in by hand doesn’t last. I’m rebuilding the site so that it collects them from several sources by
+          itself. One of the best is a table that somebody posts on the Moncton subreddit every month.
+  pt:
+    line: O que tem para fazer na região de Moncton, em um lugar só.
+    intro: >-
+      Quando cheguei a Moncton, tive muita dificuldade para descobrir o que acontecia na cidade. Os eventos ficam
+      espalhados por muitas fontes diferentes. Este site junta tudo, pago e gratuito, com o link para o ingresso ou para
+      os detalhes.
+    sections:
+      - title: A primeira versão
+        text: >-
+          Desenhei no Figma e programei com React, Vite e Tailwind em 2024. Os eventos eram digitados à mão, o que bastava
+          para testar o layout: escolher o mês, escolher grátis ou pago, seguir o link.
+        shots: [first]
+      - title: A versão que estou fazendo agora
+        text: >-
+          Digitar evento à mão não se sustenta. Estou refazendo o site para ele mesmo reunir os eventos de várias fontes.
+          Uma das melhores é uma tabela que alguém publica todo mês no subreddit de Moncton.
