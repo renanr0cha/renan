@@ -28,11 +28,11 @@ export const pt: Dictionary = {
   hero: {
     lines: ['Eu faço', 'coisas', 'legais'],
     intro:
-      'Sou o Renan Rocha, engenheiro de software brasileiro que também é designer. Faço aplicativos, sites e jogos, do primeiro rascunho até o servidor.',
+      'Sou o Renan Rocha, engenheiro de software e designer brasileiro. Moro perto de Moncton, no Canadá, e faço aplicativos, sites e jogos, do primeiro rascunho até o servidor.',
     toWork: 'Ver os projetos',
     toContact: 'Falar comigo',
     waveNote:
-      'Minhas raízes estão na Amazônia e moro perto de Moncton, no Canadá. Os dois lugares têm um rio em que a maré empurra uma onda rio acima. Esta aqui passa as palavras do inglês para o português: arraste a boia.',
+      'De onde eu venho e onde eu moro tem um rio que, de vez em quando, corre ao contrário. Aqui a onda passa as palavras do inglês para o português. Arraste a boia.',
     waveAgain: 'Mandar outra onda',
     waveLabel: 'Posição da onda',
     waveValue: ['As palavras estão em português', 'As palavras estão metade em inglês, metade em português', 'As palavras estão em inglês'],
@@ -40,7 +40,7 @@ export const pt: Dictionary = {
 
   work: {
     title: 'O que eu já fiz',
-    text: 'Projetos meus, desenhados e programados por mim. A maioria está no ar e você pode abrir agora.',
+    text: 'Aplicativos, sites e jogos. A maioria está no ar e você pode abrir agora.',
     groups: {
       canada: {
         title: 'Para a vida nova no Canadá',
@@ -157,7 +157,7 @@ export const pt: Dictionary = {
   },
 
   footer: {
-    made: 'Desenhado e programado por mim. Sem cookies nem rastreadores.',
+    made: 'Sem cookies nem rastreadores.',
     source: 'Código-fonte',
     top: 'Voltar ao topo',
   },

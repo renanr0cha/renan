@@ -8,7 +8,7 @@ interface Props { locale: Locale }
 const { locale } = Astro.props;
 const d = t(locale);
 
-const links: Record<string, { name: string; url: string }> = { job: person.job, studio: person.studio };
+const links: Record<string, { name: string; url?: string }> = { job: person.job, studio: person.studio };
 /** Turns "{job}" in a text into a link */
 const parts = (text: string) => text.split(/(\{\w+\})/).map((s) => links[s.slice(1, -1)] ?? s);
 const lists: [string, Job[]][] = [[d.about.experience, person.experience], [d.about.education, person.education]];
@@ -53,7 +53,7 @@ const measure = (w: Water, x: number) => `M${x} ${w.level}V${(w.level - w.rise *
       {d.about.facts.map((fact) => (
         <div>
           <dt>{fact.title}</dt>
-          <dd>{parts(fact.text).map((s) => (typeof s === 'string' ? s : <a href={s.url}>{s.name}</a>))}</dd>
+          <dd>{parts(fact.text).map((s) => (typeof s === 'string' ? s : s.url ? <a href={s.url}>{s.name}</a> : s.name))}</dd>
         </div>
       ))}
     </dl>

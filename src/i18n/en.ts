@@ -7,7 +7,7 @@ export const en = {
   meta: {
     title: 'Renan Rocha, software engineer and designer',
     description:
-      'Brazilian software engineer and designer in the Moncton area, Canada. Apps, websites and games, from the first sketch to the server they run on.',
+      'Brazilian software engineer and designer in the Moncton area, Canada. Apps, websites and games, from the first sketch to the server.',
     role: 'Software engineer and designer',
   },
 
@@ -28,11 +28,11 @@ export const en = {
         Wide screens show the last two on one line, phones give each its own. */
     lines: ['I build', 'nice', 'things'],
     intro:
-      'I’m Renan Rocha, a Brazilian software engineer who also designs. I make apps, websites and games, from the first sketch to the server they run on.',
+      'I’m Renan Rocha, a Brazilian software engineer and designer near Moncton, Canada. I make apps, websites and games, from the first sketch to the server.',
     toWork: 'See the work',
     toContact: 'Write to me',
     waveNote:
-      'My roots are in the Amazon and I live near Moncton, Canada. Each has a river where the tide sends a wave upstream. This one turns Portuguese into English: drag the buoy.',
+      'Where I come from and where I live, there’s a river that now and then runs backwards. Here the wave turns Portuguese into English. Drag the buoy.',
     waveAgain: 'Send another wave',
     waveLabel: 'Position of the wave',
     waveValue: ['The words are in English', 'The words are half in Portuguese, half in English', 'The words are in Portuguese'],
@@ -40,7 +40,7 @@ export const en = {
 
   work: {
     title: 'What I’ve built',
-    text: 'My own projects. I design and build them myself, and most are open for you to try right now.',
+    text: 'Apps, websites and games. Most are open for you to try right now.',
     groups: {
       canada: {
         title: 'For a new life in Canada',
@@ -158,7 +158,7 @@ export const en = {
   },
 
   footer: {
-    made: 'Designed and built by me. No cookies, no trackers.',
+    made: 'No cookies, no trackers.',
     source: 'Source code',
     top: 'Back to the top',
   },

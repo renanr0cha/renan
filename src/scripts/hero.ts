@@ -34,7 +34,7 @@ function start(stage: HTMLElement) {
   let front = 0;
   let frame = 0;
 
-  const rest = () => left - size * 0.12;
+  const rest = () => left - size * (rows > 2 ? 0.52 : 0.34);
   const water = (i: number): Water => ({
     width,
     front: front + i * size * 0.14, // the nearer the band, the later the wave
@@ -85,7 +85,7 @@ function start(stage: HTMLElement) {
       if (shown !== l.shown) { l.el.style.visibility = shown ? 'visible' : 'hidden'; l.shown = shown; }
       if (shown) {
         const y = -w.rise * bore(d);
-        const turn = Math.atan((-boreSlope(d) * w.rise) / w.length) * 0.6;
+        const turn = Math.atan((-boreSlope(d) * w.rise) / w.length) * 0.45;
         l.el.style.transform = `translateY(${y.toFixed(1)}px) rotate(${turn.toFixed(3)}rad)`;
       }
     }

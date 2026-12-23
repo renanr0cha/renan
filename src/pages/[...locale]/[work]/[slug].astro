@@ -74,7 +74,7 @@ const data = {
 
     {cover.kind === 'page' && (
       <div class="cover wrap">
-        <Image class={`vt-${project.id}`} src={cover.src} alt={cover.alt[locale] ?? cover.alt.en} widths={[480, 800, 1200, 1920]} sizes="(max-width: 84rem) 90vw, 84rem" quality={78} loading="eager" fetchpriority="high" />
+        <Image class={`vt-${project.id}`} src={cover.src} alt={cover.alt[locale] ?? cover.alt.en} widths={[480, 800, 1200, 1680]} sizes="(max-width: 84rem) 90vw, 84rem" quality={72} loading="eager" fetchpriority="high" />
         {p.sampleData && <p class="soft sample">{d.project.sample}</p>}
       </div>
     )}

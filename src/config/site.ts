@@ -26,7 +26,8 @@ export const person = {
     { id: 'github', label: 'GitHub', handle: 'renanr0cha', url: 'https://github.com/renanr0cha' },
     { id: 'x', label: 'X', handle: '@codingwithrenan', url: 'https://x.com/codingwithrenan' },
   ],
-  job: { name: 'Comuniverse', url: 'https://www.comuniverse.com.br/' },
+  /** No link: comuniverse.com.br did not exist any more in December 2026. Add `url` if there is a new address. */
+  job: { name: 'Comuniverse' } as { name: string; url?: string },
   studio: { name: 'Northedge', url: 'https://northedge.app/' },
 
   /** Put a file in src/assets/ and import it here to show a portrait beside "Two rivers" */
