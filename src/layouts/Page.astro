@@ -18,8 +18,12 @@ interface Props {
   preview?: string;
   data?: Record<string, unknown>;
   wave?: boolean;
+  /** "brief" leaves the invitation to write out of the footer */
+  footer?: 'full' | 'brief';
+  /** Keeps a page out of search engines */
+  noindex?: boolean;
 }
-const { locale, title, description, alternates, preview, data, wave = false } = Astro.props;
+const { locale, title, description, alternates, preview, data, wave = false, footer = 'full', noindex = false } = Astro.props;
 const d = t(locale);
 const full = (path: string) => new URL(path, Astro.site).href;
 const image = full(at(preview ?? `/og/${locale}.jpg`));
@@ -35,6 +39,7 @@ const hasNotes = (await notesIn(locale)).length > 0;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={full(alternates[locale] ?? Astro.url.pathname)} />
     {Object.entries(alternates).map(([l, path]) => <link rel="alternate" hreflang={t(l as Locale).lang} href={full(path!)} />)}
     {alternates[DEFAULT_LOCALE] && <link rel="alternate" hreflang="x-default" href={full(alternates[DEFAULT_LOCALE]!)} />}
@@ -67,7 +72,7 @@ const hasNotes = (await notesIn(locale)).length > 0;
     <a class="skip" href="#main">{d.nav.skip}</a>
     <Header locale={locale} alternates={alternates} />
     <main id="main"><slot /></main>
-    <Contact locale={locale} />
+    <Contact locale={locale} brief={footer === 'brief'} />
     {analyticsToken && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: analyticsToken })}></script>}
   </body>
 </html>

@@ -1,8 +1,11 @@
-// Serves dist/ the way Cloudflare does: the same addresses, 404 page and headers (dist/_headers).
+// Serves dist/ the way Cloudflare does: the same addresses, 404 page and headers (dist/_headers),
+// with the contact form going through worker/. No email is sent.
 //   npm run build && npm run serve        then open http://localhost:4330
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { extname, join, normalize } from 'node:path';
+import { Readable } from 'node:stream';
+import worker from '../worker/index.js';
 
 const port = Number(process.argv[2] ?? 4330);
 const root = new URL('../dist/', import.meta.url).pathname;
@@ -28,8 +31,16 @@ async function answer(request) {
   return new Response(body, { status, headers });
 }
 
+const env = {
+  ASSETS: { fetch: answer },
+  LIMIT: { limit: async () => ({ success: true }) },
+  EMAIL: { send: async ({ to, text }) => console.log(`Would send ${text.length} characters to ${to}`) },
+  // Turnstile's test secret goes with its test keys
+  TURNSTILE_SECRET: /data-key="[123]x0+/.test(await readFile(join(root, 'contact/index.html'), 'utf8')) ? '1x0000000000000000000000000000000AA' : '',
+};
 createServer(async (req, res) => {
-  const out = await answer(new Request(new URL(req.url, `http://${req.headers.host}`), { method: req.method, headers: req.headers }));
+  const request = new Request(new URL(req.url, `http://${req.headers.host}`), { method: req.method, headers: req.headers, ...(/GET|HEAD/.test(req.method) ? {} : { body: Readable.toWeb(req), duplex: 'half' }) });
+  const out = await worker.fetch(request, env);
   const body = Buffer.from(await out.arrayBuffer());
   res.writeHead(out.status, { ...Object.fromEntries(out.headers), 'content-length': body.length }).end(body);
 }).listen(port, '127.0.0.1', () => console.log(`http://localhost:${port}/`));

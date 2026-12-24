@@ -2,7 +2,7 @@ export const en = {
   lang: 'en',
   ogLocale: 'en_CA',
   languageName: 'English',
-  routes: { work: 'work', privacy: 'privacy' },
+  routes: { work: 'work', privacy: 'privacy', contact: 'contact', sent: 'sent', notSent: 'not-sent' },
 
   meta: {
     title: 'Renan Rocha, software engineer and designer',
@@ -155,6 +155,59 @@ export const en = {
     copy: 'Copy address',
     copied: 'Copied',
     elsewhere: 'Elsewhere',
+    form: 'Use the form',
+    pageTitle: 'Contact Renan Rocha, software engineer near Moncton',
+    description: 'Write to Renan Rocha about an app, a website or a game. Use the form or send an email, in English or Portuguese.',
+    lead: 'Would you like something built, or do you have a question about something here? Tell me in a few sentences, in English or Portuguese.',
+  },
+
+  form: {
+    message: 'What is it about?',
+    name: 'Your name',
+    email: 'Your email',
+    trap: 'Leave this empty',
+    send: 'Send',
+    open: 'Open in my mail app',
+    mail: 'Use my mail app instead',
+    copy: 'Copy the text',
+    /** {privacy} and {email} become links */
+    fine: 'I use what you send to answer you, as the {privacy} says. You can also write to {email}.',
+    finePrivacy: 'privacy page',
+    fineMail: 'The button opens an email with your words in it, and you press send. You can also write to {email}.',
+    greeting: 'Hello Renan,',
+    subject: 'A message from your website',
+    /** What the page says after the button is pressed. Most keys are words that worker/contact.js answers with. */
+    says: {
+      sending: 'Sending.',
+      tick: 'One quick check first, just above the button.',
+      missing: 'I still need your name, an email address I can answer to, and a few words.',
+      check: 'The check that keeps robots out didn’t pass, so nothing was sent. Try once more, or use your mail app.',
+      long: 'That’s longer than the form can take. Send it as an email instead.',
+      busy: 'That’s a lot of messages in one minute. Wait a moment and try again.',
+      failed: 'Something broke on my side and your message wasn’t sent. Your text is still here: try again, or use your mail app.',
+      off: 'The form can’t send right now. Your text is still here: use your mail app instead.',
+      mail: 'If no email opened, copy the text and send it to {email}.',
+      toolong: 'That’s too long for a mail link, so I copied it. Paste it into the email that just opened.',
+      copied: 'Copied. Paste it into an email to {email}.',
+      nocopy: 'Your browser didn’t allow copying. Select your text above and copy it from there.',
+    },
+    sent: { title: 'I’ve got it', to: 'Thank you. I’ll write back to {to}.', lead: 'Thank you. I’ll write back to the address you gave.', wrong: 'Is that address wrong? Write to {email}.', next: 'See what I’ve built' },
+    notSent: {
+      title: 'Your message wasn’t sent',
+      lead: 'It isn’t lost. Send it from your own mail app and it reaches me just the same.',
+      why: {
+        script: 'The form has to check that you’re a person and not a robot. That check needs JavaScript, which is off or blocked in your browser.',
+        check: 'The check that keeps robots out didn’t pass.',
+        missing: 'The form needs your name, an email address I can answer to, and a few words.',
+        long: 'It was longer than the form can take. Go back to copy your text.',
+        busy: 'There were a lot of messages from your connection in one minute.',
+        failed: 'Something broke on my side.',
+        off: 'The form can’t send right now.',
+      },
+      open: 'Open it in my mail app',
+      text: 'If no email opens, copy the text below and send it to {email}.',
+      label: 'Your message',
+    },
   },
 
   footer: {

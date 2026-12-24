@@ -1,5 +1,5 @@
 ---
-import { LOCALES, homePath, t, type Locale } from '../i18n';
+import { LOCALES, contactPath, homePath, t, type Locale } from '../i18n';
 import { person } from '../config/site';
 import Mark from './Mark.astro';
 
@@ -13,7 +13,7 @@ const d = t(locale);
   <nav aria-label={d.nav.label}>
     <a href={homePath(locale, '#work')}>{d.nav.work}</a>
     <a href={homePath(locale, '#about')}>{d.nav.about}</a>
-    <a href={homePath(locale, '#contact')}>{d.nav.contact}</a>
+    <a href={contactPath(locale)}>{d.nav.contact}</a>
   </nav>
   <div class="nav-tools">
     {LOCALES.filter((l) => l !== locale && alternates[l]).map((l) => (

@@ -1,0 +1,64 @@
+---
+/** With a Turnstile key the form sends the message. Without one it opens the visitor's mail app. */
+import { person } from '../config/site';
+import { turnstileSiteKey as key } from '../config/settings.mjs';
+import { homePath, privacyPath, t, type Locale } from '../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const f = t(locale).form;
+const mail = `<a href="mailto:${person.email}">${person.email}</a>`;
+const fine = (key ? f.fine : f.fineMail).replace('{privacy}', `<a href="${privacyPath(locale)}">${f.finePrivacy}</a>`).replace('{email}', mail);
+---
+
+<form id="ask" method="post" action="/api/contact" data-key={key || undefined} data-email={person.email} data-greeting={f.greeting} data-subject={f.subject}>
+  <input type="hidden" name="lang" value={locale} />
+  <p class="field"><label for="f-message">{f.message}</label><textarea id="f-message" name="message" rows="6" maxlength="5000" autocomplete="off" required></textarea></p>
+  {key && (
+    <div class="pair">
+      <p class="field"><label for="f-name">{f.name}</label><input id="f-name" name="name" maxlength="100" autocomplete="name" required /></p>
+      <p class="field"><label for="f-email">{f.email}</label><input id="f-email" name="email" type="email" maxlength="254" autocomplete="email" required /></p>
+    </div>
+    <p class="trap" aria-hidden="true"><label for="f-website">{f.trap}</label><input id="f-website" name="website" tabindex="-1" autocomplete="off" /></p>
+    <div id="check"></div>
+  )}
+  <p class="send">
+    <button class="button">{key ? f.send : f.open}</button>
+    {key && <a id="mail" href={`mailto:${person.email}`}>{f.mail}</a>}
+    <button class="button quiet" type="button" id="copy" hidden={!!key}>{f.copy}</button>
+  </p>
+  <p class="said" id="said" role="status"></p>
+  <p class="fine soft" set:html={fine} />
+  <template>{Object.entries(f.says).map(([what, text]) => <span data-say={what}>{text.replace('{email}', person.email)}</span>)}</template>
+</form>
+<div class="sent" id="sent" tabindex="-1" hidden>
+  <p class="got">{f.sent.title}</p>
+  <p class="lead" set:html={f.sent.to.replace('{to}', '<b id="sentto"></b>')} />
+  <p class="soft" set:html={f.sent.wrong.replace('{email}', mail)} />
+  <p><a href={homePath(locale, '#work')}>{f.sent.next}</a></p>
+</div>
+
+<script>
+  import '../scripts/contact';
+</script>
+
+<style>
+  form { display: grid; gap: 1.5rem; max-width: 46rem; }
+  label { display: block; margin-bottom: 0.45rem; font-weight: 600; }
+  textarea, .field input {
+    display: block; width: 100%; min-height: 3rem; padding: 0.7rem 0.9rem; font: inherit; color: inherit;
+    background: light-dark(#fff, #240f29); border: 2px solid var(--ink-soft); border-radius: 4px;
+  }
+  textarea { line-height: 1.5; resize: vertical; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem var(--gap); }
+  .trap { position: absolute; left: -999rem; }
+  .send { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; }
+  .send .button:not(.quiet) { background: var(--ink); color: var(--ground); padding-inline: 2rem; }
+  .send .button.quiet:hover { background: var(--rule); }
+  .said { min-height: 1.6em; font-weight: 600; }
+  .said:empty { margin-top: -1.5rem; min-height: 0; }
+  .fine { font-size: 1rem; }
+  .sent { display: grid; gap: 1rem; max-width: 46rem; }
+  .got { font: 850 clamp(2.4rem, 1.4rem + 4.2vw, 4.75rem)/1.05 var(--display); letter-spacing: -0.025em; }
+  @media (max-width: 40rem) { .pair { grid-template-columns: 1fr; } }
+</style>

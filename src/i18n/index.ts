@@ -32,6 +32,8 @@ const prefix = (locale: Locale) => (locale === DEFAULT_LOCALE ? '' : `/${locale}
 export const homePath = (locale: Locale, hash = '') => at(`${prefix(locale)}/${hash}`);
 export const workPath = (locale: Locale, slug: string) => at(`${prefix(locale)}/${t(locale).routes.work}/${slug}/`);
 export const privacyPath = (locale: Locale) => at(`${prefix(locale)}/${t(locale).routes.privacy}/`);
+/** The contact form, or one of its two answers for browsers without JavaScript. worker/contact.js knows these addresses too. */
+export const contactPath = (locale: Locale, answer?: 'sent' | 'notSent') => at(`${prefix(locale)}/${t(locale).routes.contact}/${answer ? `${t(locale).routes[answer]}/` : ''}`);
 export const notePath = (locale: Locale, slug: string) => at(`${prefix(locale)}/notes/${slug}/`);
 export const feedPath = (locale: Locale) => at(`${prefix(locale)}/rss.xml`);
 

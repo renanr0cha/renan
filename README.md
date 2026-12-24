@@ -15,7 +15,7 @@ npm ci
 npm run dev      # http://localhost:4321, updates while you edit
 npm run check    # types
 npm run build    # writes dist/
-npm test         # checks dist/: links, languages, policy, weight
+npm test         # checks dist/ (links, languages, policy, weight) and the contact form's Worker
 npm run serve    # http://localhost:4330, dist/ with the real headers and 404 page
 ```
 
@@ -27,7 +27,7 @@ npm run serve    # http://localhost:4330, dist/ with the real headers and 404 pa
 | Every text on the home page and in the menus | `src/i18n/en.ts` and `src/i18n/pt.ts` |
 | Projects | one file each in `src/content/projects/` |
 | Screenshots | `src/assets/work/` |
-| Counting visits | `src/config/settings.mjs` |
+| Counting visits, the contact form's key | `src/config/settings.mjs` |
 | The privacy page | `src/i18n/privacy.ts` |
 | Writing | `src/content/notes/en/` and `src/content/notes/pt/` |
 
@@ -66,6 +66,26 @@ The address is one setting: `site` in `astro.config.mjs`, or `SITE_URL` when bui
 `analyticsToken` in `src/config/settings.mjs` is the token of a Cloudflare Web Analytics site, set up as "JS snippet". While it's empty, nothing is counted and nothing is loaded. With a token, the build adds Cloudflare's script to every page, allows its two addresses in the content security policy, and adds a paragraph to the privacy page.
 
 It uses no cookies and keeps nothing on the visitor's device, so the site has no consent banner. That changes with anything that does: Google Analytics, a Meta or LinkedIn pixel, advertising tags, session recording, embedded video or chat. Quebec's Law 25 wants such tools off until the visitor turns them on, and the EU's rules want consent first. Add the banner before you add the tool.
+
+## The contact form
+
+The form on `/contact/` and `/pt/contato/` posts to `/api/contact`, which `worker/contact.js` answers. It checks the fields, a hidden field that only robots fill in, how many messages came from one address in a minute (5), and Cloudflare Turnstile. Then it sends one email from `noreply@northedge.app` through the `EMAIL` binding, with the visitor's address as reply-to. It stores nothing and logs only the code of an error, never what was written.
+
+To turn it on:
+
+1. Create a Turnstile widget for the site's address (mode "Managed") and put its site key in `turnstileSiteKey` in `src/config/settings.mjs`. While that's empty, the form opens the visitor's mail app with their words in it.
+2. `npx wrangler secret put TURNSTILE_SECRET` with the widget's secret key. Without it every message is refused with a page that offers to send it by email.
+3. `npx wrangler secret put CONTACT_TO` with the address that should get the messages. On Cloudflare's free plan it must be a verified destination address of the account (Email > Destination addresses). Without this secret the messages go to `support@northedge.app`, which works only once that address is verified too, or on a paid plan.
+
+Turnstile needs JavaScript. Without it a visitor gets a page with their text and a link that opens it in their mail app, and nothing is sent.
+
+To try it on this computer, with Turnstile's public test keys and no real email:
+
+```sh
+export TURNSTILE_SITE_KEY=1x00000000000000000000AA
+npm run build && npm run serve
+cp .dev.vars.example .dev.vars && npx wrangler dev
+```
 
 ## Looking after it
 

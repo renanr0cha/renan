@@ -1,11 +1,19 @@
 {
   "name": "renan-site",
   "compatibility_date": "2026-12-23",
+  "main": "worker/index.js",
   "build": { "command": "npm run build" }, // writes dist/
   "assets": {
     "directory": "dist",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Only these requests run worker/index.js and count towards the free 100,000 a day
+    "run_worker_first": ["/api/contact"]
   },
+  // For the contact form. TURNSTILE_SECRET and CONTACT_TO are secrets, see the README.
+  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["noreply@northedge.app"] }],
+  // The number has to be one no other Worker in the account uses
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "2602", "simple": { "limit": 5, "period": 60 } }],
   // The site answers at its own domain only, which is attached in the dashboard
   "workers_dev": false,
   "preview_urls": false,

@@ -1,22 +1,25 @@
 ---
-import { pick, privacyPath, t, type Locale } from '../i18n';
+import { contactPath, pick, privacyPath, t, type Locale } from '../i18n';
 import { person } from '../config/site';
 import Water from './Water.astro';
 
-interface Props { locale: Locale }
-const { locale } = Astro.props;
+interface Props { locale: Locale; brief?: boolean }
+const { locale, brief = false } = Astro.props;
 const d = t(locale);
 ---
 
-<footer id="contact" class="contact">
-  <h2 class="wrap">{d.contact.title}</h2>
+<footer id={brief ? undefined : 'contact'} class:list={['contact', { brief }]}>
+  {!brief && <h2 class="wrap">{d.contact.title}</h2>}
   <Water />
   <div class="deep on-silt wrap">
+    {!brief && <Fragment>
     <p class="mail"><a href={`mailto:${person.email}`}>{person.email}</a></p>
     <p class="row">
+      <a class="button" href={contactPath(locale)}>{d.contact.form}</a>
       <button class="button quiet" type="button" data-copy={person.email} data-done={d.contact.copied}>{d.contact.copy}</button>
       <span class="soft">{d.contact.text}{person.availability && ` ${pick(person.availability, locale)}`}</span>
     </p>
+    </Fragment>}
     <ul class="links" aria-label={d.contact.elsewhere}>
       {person.links.map((l) => <li><a href={l.url} rel="me">{l.label}</a></li>)}
       <li><a href={person.studio.url}>{person.studio.name}</a></li>
@@ -52,6 +55,7 @@ const d = t(locale);
   .mail { font: 750 clamp(0.9rem, 5vw, 3rem)/1.2 var(--display); letter-spacing: -0.02em; overflow-wrap: anywhere; }
   .mail a { text-decoration-thickness: 0.06em; }
   .row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 1.5rem; }
+  .brief .links { margin-top: 0; }
   .links { display: flex; flex-wrap: wrap; gap: 0.25rem 2rem; margin-top: clamp(2.5rem, 5vw, 4.5rem); }
   .links a, .small a { display: inline-block; padding-block: 0.5rem; }
   .small { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; margin-top: 1rem; font-size: 1rem; }

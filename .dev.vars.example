@@ -1,0 +1,3 @@
+# Copy to .dev.vars to try the form with `npx wrangler dev`. This is Turnstile's public test
+# secret, which lets everything through. wrangler dev never sends real email.
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
