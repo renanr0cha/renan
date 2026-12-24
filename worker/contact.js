@@ -7,7 +7,6 @@ const PAGES = {
   pt: { form: '/pt/contato/', sent: '/pt/contato/enviada/', notSent: '/pt/contato/nao-enviada/' },
 };
 const pagesIn = (lang) => (Object.hasOwn(PAGES, lang ?? '') ? PAGES[lang] : PAGES.en);
-const TO = 'support@northedge.app'; // unless the secret CONTACT_TO says otherwise
 const FROM = { name: 'Northedge', email: 'noreply@northedge.app' };
 const MOST = { name: 100, email: 254, lang: 5, message: 5000 }; // characters
 const STATUS = { missing: 400, script: 403, check: 403, long: 413, busy: 429, failed: 502, off: 503 };
@@ -46,7 +45,7 @@ async function read(request) {
 
 /** Sends the message. Returns nothing if that worked, or the word for what went wrong. */
 async function pass(said, request, env) {
-  if (!env.TURNSTILE_SECRET) return 'off'; // nothing goes out unchecked
+  if (!env.TURNSTILE_SECRET || !env.CONTACT_TO) return 'off'; // nothing goes out unchecked, or to a guess
   const ip = request.headers.get('CF-Connecting-IP') ?? '';
   const home = ip.includes(':') ? ip.split(':').slice(0, 4).join(':') : ip; // one IPv6 household has billions of addresses
   if (!(await env.LIMIT.limit({ key: home })).success) return 'busy';
@@ -72,7 +71,7 @@ async function pass(said, request, env) {
 
 function letter(said, request, env) {
   return {
-    to: env.CONTACT_TO || TO,
+    to: env.CONTACT_TO,
     from: FROM,
     replyTo: { name: said.name, email: said.email },
     subject: `Message from ${said.name}`,

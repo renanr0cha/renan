@@ -10,6 +10,9 @@ const full = (path: string) => new URL(path, import.meta.env.SITE).href;
 const home = full(homePath('en'));
 const ME = { '@type': 'Person', '@id': `${home}#renan`, name: person.name, url: home };
 
+/** The address Northedge's own pages give the studio, so search engines see one organization */
+const STUDIO = `${person.studio.url}#organization`;
+
 export const graph = (...nodes: object[]) => ({ '@context': 'https://schema.org', '@graph': nodes });
 
 export function profile(locale: Locale) {
@@ -23,15 +26,15 @@ export function profile(locale: Locale) {
         description: d.meta.description,
         email: person.email,
         nationality: { '@type': 'Country', name: 'Brazil' },
-        address: { '@type': 'PostalAddress', addressRegion: 'New Brunswick', addressCountry: 'CA' },
+        address: { '@type': 'PostalAddress', addressLocality: person.place.city, addressRegion: person.place.region, addressCountry: person.place.country },
         knowsAbout: person.skills,
         knowsLanguage: ['pt-BR', 'en'],
-        worksFor: { '@type': 'Organization', ...person.job },
+        worksFor: { '@id': STUDIO },
         sameAs: person.links.map((l) => l.url),
       },
     },
     { '@type': 'WebSite', '@id': `${url}#website`, name: person.name, url, inLanguage: d.lang, author: { '@id': ME['@id'] } },
-    { '@type': 'Organization', '@id': `${person.studio.url}#organization`, ...person.studio, founder: { '@id': ME['@id'] } },
+    { '@type': 'Organization', '@id': STUDIO, ...person.studio, founder: { '@id': ME['@id'] } },
   );
 }
 

@@ -28,7 +28,7 @@ const texts: Partial<Record<Locale, Privacy>> = {
     lead: 'What I collect on this website, why, and how to have it deleted.',
     changed: 'Last changed',
     sections: [
-      ['Who I am', [`I’m Renan Rocha, a software engineer and designer near Moncton, New Brunswick, Canada. This is my personal website, and I’m the person in charge of personal information here. Write to ${mail}.`]],
+      ['Who I am', [`I’m Renan Rocha, a software engineer and designer in Dieppe, New Brunswick, Canada. This is my personal website, and I’m the person in charge of personal information here. Write to ${mail}.`]],
       ['When you visit', [
         'Cloudflare hosts this website. To send you a page and to keep attacks away, it handles your IP address, your browser’s name and the address of the page you asked for. I can look at a sample of those requests in Cloudflare’s security reports for up to 31 days.',
         'If you press the button for light or dark colours, your browser remembers your choice. That stays on your device.',
@@ -54,7 +54,7 @@ const texts: Partial<Record<Locale, Privacy>> = {
     lead: 'O que eu coleto neste site, por que, e como pedir para apagar.',
     changed: 'Última mudança',
     sections: [
-      ['Quem sou eu', [`Sou Renan Rocha, engenheiro de software e designer, e moro perto de Moncton, em New Brunswick, no Canadá. Este é o meu site pessoal, e o responsável pelas informações pessoais aqui sou eu. Escreva para ${mail}.`]],
+      ['Quem sou eu', [`Sou Renan Rocha, engenheiro de software e designer em Dieppe, New Brunswick, no Canadá. Este é o meu site pessoal, e o responsável pelas informações pessoais aqui sou eu. Escreva para ${mail}.`]],
       ['Quando você visita', [
         'A Cloudflare hospeda este site. Para entregar a página e barrar ataques, ela trata o seu endereço IP, o nome do seu navegador e o endereço da página que você pediu. Posso ver uma amostra desses acessos nos relatórios de segurança da Cloudflare por até 31 dias.',
         'Se você usar o botão de cores claras ou escuras, o navegador guarda a sua escolha. Ela fica no seu aparelho.',

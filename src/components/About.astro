@@ -8,9 +8,8 @@ interface Props { locale: Locale }
 const { locale } = Astro.props;
 const d = t(locale);
 
-const links: Record<string, { name: string; url?: string }> = { job: person.job, studio: person.studio };
-/** Turns "{job}" in a text into a link */
-const parts = (text: string) => text.split(/(\{\w+\})/).map((s) => links[s.slice(1, -1)] ?? s);
+/** Turns "{studio}" in a text into a link */
+const parts = (text: string) => text.split(/(\{\w+\})/).map((s) => (s === '{studio}' ? person.studio : s));
 const lists: [string, Job[]][] = [[d.about.experience, person.experience], [d.about.education, person.education]];
 
 // The two waves, one unit of height for both. The crest is where the curve is highest.
@@ -53,10 +52,14 @@ const measure = (w: Water, x: number) => `M${x} ${w.level}V${(w.level - w.rise *
       {d.about.facts.map((fact) => (
         <div>
           <dt>{fact.title}</dt>
-          <dd>{parts(fact.text).map((s) => (typeof s === 'string' ? s : s.url ? <a href={s.url}>{s.name}</a> : s.name))}</dd>
+          <dd>{parts(fact.text).map((s) => (typeof s === 'string' ? s : <a href={s.url}>{s.name}</a>))}</dd>
         </div>
       ))}
     </dl>
+    <h3>{d.about.clients}</h3>
+    <ul class="clients">
+      {person.clients.map((c) => <li>{c.url ? <a href={c.url}>{c.name}</a> : <span>{c.name}</span>}{c.full && <span class="soft" lang="pt-BR">{c.full}</span>}</li>)}
+    </ul>
   </div>
 </section>
 
@@ -101,9 +104,14 @@ const measure = (w: Water, x: number) => `M${x} ${w.level}V${(w.level - w.rise *
   :global(:root) { --bed-soft: light-dark(#fbeee5, #e3cbbd); }
   .bed .soft { color: var(--bed-soft); }
   .scale { font-size: 1rem; }
-  dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 2rem var(--gap); margin-top: clamp(2rem, 4vw, 3.5rem); }
+  dl, .clients { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr)); gap: 2rem var(--gap); margin-top: clamp(2rem, 4vw, 3.5rem); }
   dt { font: 800 1.35rem/1.15 var(--display); letter-spacing: -0.015em; }
   dd { margin-top: 0.6rem; max-width: 24rem; }
+  .bed h3 { margin-top: clamp(2.5rem, 5vw, 4.5rem); font-size: 1.35rem; line-height: 1.15; }
+  .bed .clients { margin-top: 1.25rem; row-gap: 1.25rem; }
+  .clients li { border-top: 2px solid var(--bed-soft); padding-top: 0.6rem; }
+  .clients li > * { display: block; width: fit-content; }
+  .clients li > :first-child { font-weight: 600; }
 
   .jobs { padding-top: var(--section); }
   .jobs h3 { font-size: 1.9rem; }

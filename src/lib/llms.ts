@@ -9,9 +9,11 @@ const d = t('en');
 
 const intro = `# ${person.name}
 
-> ${person.name} is a Brazilian software engineer and designer near Moncton, New Brunswick, Canada. He makes apps, websites and games, from the first sketch to the server, and publishes his own as ${person.studio.name} (${person.studio.url}). He writes in English and Portuguese.
+> ${person.name} is a Brazilian software engineer and designer in ${person.place.city}, ${person.place.region}, Canada, next to Moncton. He makes apps, websites and games, from the first sketch to the server. He founded ${person.studio.name} (${person.studio.url}) and publishes his own work under its name. He works remotely with clients anywhere, in English and Portuguese, and in any other language with a translator.
 
-Contact: ${full(contactPath('en'))} or ${person.email}. Elsewhere: ${person.links.map((l) => `[${l.label}](${l.url})`).join(', ')}.`;
+Contact: ${full(contactPath('en'))} or ${person.email}. Elsewhere: ${person.links.map((l) => `[${l.label}](${l.url})`).join(', ')}.
+
+Clients and organizations he has worked with: ${person.clients.map((c) => (c.full ? `${c.name} (${c.full})` : c.name)).join(', ')}.`;
 
 export async function short() {
   return `${intro}

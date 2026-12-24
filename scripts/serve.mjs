@@ -35,6 +35,7 @@ const env = {
   ASSETS: { fetch: answer },
   LIMIT: { limit: async () => ({ success: true }) },
   EMAIL: { send: async ({ to, text }) => console.log(`Would send ${text.length} characters to ${to}`) },
+  CONTACT_TO: 'desk@example.com',
   // Turnstile's test secret goes with its test keys
   TURNSTILE_SECRET: /data-key="[123]x0+/.test(await readFile(join(root, 'contact/index.html'), 'utf8')) ? '1x0000000000000000000000000000000AA' : '',
 };

@@ -11,6 +11,7 @@ let sent, asked, logged;
 
 const env = (more = {}) => ({
   TURNSTILE_SECRET: PASS,
+  CONTACT_TO: 'desk@example.com',
   EMAIL: { send: async (mail) => { sent.push(mail); return { messageId: 'test' }; } },
   LIMIT: { limit: async ({ key }) => { asked.key = key; return { success: true }; } },
   ASSETS: { fetch: async (r) => new Response(await readFile(new URL(`../dist${new URL(r.url).pathname}index.html`, import.meta.url)), { headers: { 'Content-Type': 'text/html', ETag: '"1"', 'Content-Security-Policy': "default-src 'none'" } }) },
@@ -37,7 +38,7 @@ test('a checked message goes out as an email that can be answered', async () => 
   await why(await post(), 200);
   const [mail] = sent;
   assert.equal(sent.length, 1);
-  assert.equal(mail.to, 'support@northedge.app');
+  assert.equal(mail.to, 'desk@example.com');
   assert.deepEqual(mail.from, { name: 'Northedge', email: 'noreply@northedge.app' });
   assert.deepEqual(mail.replyTo, { name: 'Zoë Tremblay', email: 'zoe@example.com' });
   assert.equal(mail.subject, 'Message from Zoë Tremblay');
@@ -46,9 +47,9 @@ test('a checked message goes out as an email that can be answered', async () => 
   assert.deepEqual([asked.secret, asked.response, asked.remoteip, asked.key], [PASS, 'XXXX.DUMMY.TOKEN.XXXX', '203.0.113.7', '203.0.113.7']);
 });
 
-test('CONTACT_TO sends it somewhere else', async () => {
-  await why(await post({}, { CONTACT_TO: 'desk@example.com' }), 200);
-  assert.equal(sent[0].to, 'desk@example.com');
+test('nothing is sent, or even checked, while CONTACT_TO is missing', async () => {
+  await why(await post({}, { CONTACT_TO: undefined }), 503, 'off');
+  assert.equal(sent.length + fetch.mock.callCount(), 0);
 });
 
 test('without JavaScript a sent message leads to the thank-you page in the same language', async () => {

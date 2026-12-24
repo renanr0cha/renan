@@ -23,7 +23,7 @@ npm run serve    # http://localhost:4330, dist/ with the real headers and 404 pa
 
 | What | Where |
 | --- | --- |
-| Name, links, jobs, studies, portrait, availability | `src/config/site.ts` |
+| Name, links, place, clients, jobs, studies, portrait, availability | `src/config/site.ts` |
 | Every text on the home page and in the menus | `src/i18n/en.ts` and `src/i18n/pt.ts` |
 | Projects | one file each in `src/content/projects/` |
 | Screenshots | `src/assets/work/` |
@@ -75,7 +75,7 @@ To turn it on:
 
 1. Create a Turnstile widget for the site's address (mode "Managed") and put its site key in `turnstileSiteKey` in `src/config/settings.mjs`. While that's empty, the form opens the visitor's mail app with their words in it.
 2. `npx wrangler secret put TURNSTILE_SECRET` with the widget's secret key. Without it every message is refused with a page that offers to send it by email.
-3. `npx wrangler secret put CONTACT_TO` with the address that should get the messages. On Cloudflare's free plan it must be a verified destination address of the account (Email > Destination addresses). Without this secret the messages go to `support@northedge.app`, which works only once that address is verified too, or on a paid plan.
+3. `npx wrangler secret put CONTACT_TO` with the address that should get the messages. On Cloudflare's free plan it must be a verified destination address of the account (Email > Destination addresses). The address is nowhere in the code. Until it's set, the form sends nothing and offers to open the visitor's mail app.
 
 Turnstile needs JavaScript. Without it a visitor gets a page with their text and a link that opens it in their mail app, and nothing is sent.
 

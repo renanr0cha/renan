@@ -1,8 +1,8 @@
 # I build nice things
 
-I'm Renan, a Brazilian software engineer and designer near Moncton, Canada, and proud of my Amazonian roots.
+I'm Renan, a Brazilian software engineer and designer in Dieppe, next to Moncton, Canada, and proud of my Amazonian roots.
 
-I'm a software developer with a pinch of UX/UI design at Comuniverse. What I make on my own comes out as [Northedge](https://northedge.app/):
+I'm a software developer with a pinch of UX/UI design, and the founder of [Northedge](https://northedge.app/). These are some of the things I publish there:
 
 - [Vagante](https://vagante.northedge.app/) turns your booking emails into a trip.
 - [Typing Royale](https://typing-royale.northedge.app/) is a typing race for up to ten people.
