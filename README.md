@@ -27,6 +27,7 @@ npm run serve    # http://localhost:4330, dist/ with the real headers and 404 pa
 | Every text on the home page and in the menus | `src/i18n/en.ts` and `src/i18n/pt.ts` |
 | Projects | one file each in `src/content/projects/` |
 | Screenshots | `src/assets/work/` |
+| Counting visits | `src/config/settings.mjs` |
 | The privacy page | `src/i18n/privacy.ts` |
 | Writing | `src/content/notes/en/` and `src/content/notes/pt/` |
 
@@ -59,6 +60,12 @@ npx wrangler deploy             # puts it online
 ```
 
 The address is one setting: `site` in `astro.config.mjs`, or `SITE_URL` when building. Attach the same address to the Worker under Settings > Domains & Routes.
+
+## Counting visits
+
+`analyticsToken` in `src/config/settings.mjs` is the token of a Cloudflare Web Analytics site, set up as "JS snippet". While it's empty, nothing is counted and nothing is loaded. With a token, the build adds Cloudflare's script to every page, allows its two addresses in the content security policy, and adds a paragraph to the privacy page.
+
+It uses no cookies and keeps nothing on the visitor's device, so the site has no consent banner. That changes with anything that does: Google Analytics, a Meta or LinkedIn pixel, advertising tags, session recording, embedded video or chat. Quebec's Law 25 wants such tools off until the visitor turns them on, and the EU's rules want consent first. Add the banner before you add the tool.
 
 ## Looking after it
 

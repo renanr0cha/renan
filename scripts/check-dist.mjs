@@ -3,6 +3,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { gzipSync } from 'node:zlib';
+import { policy } from '../src/config/settings.mjs';
 
 const root = new URL('../dist/', import.meta.url).pathname;
 const EMAIL = 'renanrochadev@gmail.com';
@@ -44,10 +45,10 @@ for (const [file, text] of html) {
     if (id && !html.get(target)?.includes(` id="${id}"`)) bad(file, `no "${id}" on the page behind ${href}`);
   }
 
-  // Nothing is loaded from anywhere else, and every file is there
+  // Every file is there, and from elsewhere comes only what the settings turn on
   const loads = [...['img', 'script', 'source', 'video', 'audio', 'iframe'].flatMap((n) => all(text, n).flatMap(sources)),
     ...links.filter((l) => /stylesheet|preload|icon|manifest/.test(attr(l, 'rel') ?? '')).map((l) => attr(l, 'href'))];
-  for (const src of loads) if (!find(src)) bad(file, `cannot load ${src}`);
+  for (const src of loads) if (!find(src) && !policy.some(([what, from]) => what === 'script-src' && src === from)) bad(file, `cannot load ${src}`);
 
   // The content security policy forbids these
   if (/<style[\s>]/.test(text) || /<[a-z][^>]*\sstyle="/.test(text)) bad(file, 'inline style');
@@ -94,6 +95,7 @@ const headers = existsSync(join(root, '_headers')) ? read(join(root, '_headers')
 for (const name of ['Content-Security-Policy', 'Strict-Transport-Security', 'X-Content-Type-Options', 'X-Frame-Options', 'Referrer-Policy', 'Permissions-Policy', 'Cross-Origin-Opener-Policy'])
   if (headers.split(`\n  ${name}: `).length !== 2) bad(join(root, '_headers'), `${name} should be there once`);
 if (/unsafe|\*[ ;]|https?:[ ;]/.test(headers.match(/Content-Security-Policy: (.*)/)?.[1] ?? '')) bad(join(root, '_headers'), 'the content security policy is too loose');
+for (const [what, from] of policy) if (!new RegExp(`${what} [^;\\n]*${RegExp.escape(from)}`).test(headers)) bad(join(root, '_headers'), `${what} does not allow ${from}`);
 if (headers.split('\n').some((l) => l.length > 2000)) bad(join(root, '_headers'), 'Cloudflare drops lines over 2,000 characters');
 
 // Weight of the first view: the page, its styles and scripts (compressed), fonts, and pictures that are not lazy at their largest

@@ -3,6 +3,7 @@ import styles from '../styles/global.css?url';
 import heptaSlab from '../assets/fonts/hepta-slab-600-900.woff2?url';
 import radioCanada from '../assets/fonts/radio-canada-300-700.woff2?url';
 import { DEFAULT_LOCALE, at, feedPath, t, type Locale } from '../i18n';
+import { analyticsToken } from '../config/settings.mjs';
 import { notesIn } from '../lib/content';
 import Header from '../components/Header.astro';
 import Contact from '../components/Contact.astro';
@@ -67,5 +68,6 @@ const hasNotes = (await notesIn(locale)).length > 0;
     <Header locale={locale} alternates={alternates} />
     <main id="main"><slot /></main>
     <Contact locale={locale} />
+    {analyticsToken && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: analyticsToken })}></script>}
   </body>
 </html>
