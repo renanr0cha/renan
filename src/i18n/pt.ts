@@ -4,7 +4,7 @@ export const pt: Dictionary = {
   lang: 'pt-BR',
   ogLocale: 'pt_BR',
   languageName: 'Português',
-  routes: { work: 'projetos' },
+  routes: { work: 'projetos', privacy: 'privacidade' },
 
   meta: {
     title: 'Renan Rocha, engenheiro de software e designer',
@@ -157,7 +157,7 @@ export const pt: Dictionary = {
   },
 
   footer: {
-    made: 'Sem cookies nem rastreadores.',
+    privacy: 'Privacidade',
     source: 'Código-fonte',
     top: 'Voltar ao topo',
   },

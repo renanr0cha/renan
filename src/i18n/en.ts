@@ -2,7 +2,7 @@ export const en = {
   lang: 'en',
   ogLocale: 'en_CA',
   languageName: 'English',
-  routes: { work: 'work' },
+  routes: { work: 'work', privacy: 'privacy' },
 
   meta: {
     title: 'Renan Rocha, software engineer and designer',
@@ -158,7 +158,7 @@ export const en = {
   },
 
   footer: {
-    made: 'No cookies, no trackers.',
+    privacy: 'Privacy',
     source: 'Source code',
     top: 'Back to the top',
   },

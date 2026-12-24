@@ -1,5 +1,5 @@
 ---
-import { pick, t, type Locale } from '../i18n';
+import { pick, privacyPath, t, type Locale } from '../i18n';
 import { person } from '../config/site';
 import Water from './Water.astro';
 
@@ -22,7 +22,7 @@ const d = t(locale);
       <li><a href={person.studio.url}>{person.studio.name}</a></li>
     </ul>
     <p class="small soft">
-      <span>{d.footer.made}</span>
+      <a href={privacyPath(locale)}>{d.footer.privacy}</a>
       <a href="https://github.com/renanr0cha/renan">{d.footer.source}</a>
     </p>
   </div>

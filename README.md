@@ -4,7 +4,7 @@ The personal website of Renan Rocha, software engineer and designer. In English 
 
 The idea: the Petitcodiac in Moncton and the Amazon are both wide brown rivers where the tide sends a wave upstream. On the home page that wave runs through the headline and turns one language into the other. You can drag it by the buoy. The same curve, `bore()` in `src/lib/bore.ts`, draws the logo, the favicon and every shoreline on the site.
 
-It's a static [Astro](https://astro.build) site. No cookies, no trackers, and nothing loaded from other servers.
+It's a static [Astro](https://astro.build) site.
 
 ## Run it
 
@@ -27,6 +27,7 @@ npm run serve    # http://localhost:4330, dist/ with the real headers and 404 pa
 | Every text on the home page and in the menus | `src/i18n/en.ts` and `src/i18n/pt.ts` |
 | Projects | one file each in `src/content/projects/` |
 | Screenshots | `src/assets/work/` |
+| The privacy page | `src/i18n/privacy.ts` |
 | Writing | `src/content/notes/en/` and `src/content/notes/pt/` |
 
 Jobs, studies, portrait, availability, "What I learned" and Writing are hidden until they have content. `docs/CONTENT-QUESTIONS.md` lists what is still missing.
@@ -45,7 +46,7 @@ date: 2027-01-15
 
 The Writing section, the page and the RSS feed appear by themselves. Give the Portuguese version the same file name and the two are linked. `draft: true` keeps a post out.
 
-**Add French.** Write `src/i18n/fr.ts` in the shape of `en.ts`, register it in `src/i18n/index.ts` (`LOCALES` and `dictionaries`), add `fr` to the sitemap in `astro.config.mjs`, and give each project an `fr:` text. The header and the wave assume two languages, so look at `Header.astro` and `Hero.astro` as well.
+**Add French.** Write `src/i18n/fr.ts` in the shape of `en.ts`, register it in `src/i18n/index.ts` (`LOCALES` and `dictionaries`), add `fr` to the sitemap in `astro.config.mjs`, give each project an `fr:` text and translate `src/i18n/privacy.ts`. The header and the wave assume two languages, so look at `Header.astro` and `Hero.astro` as well.
 
 ## Put it online
 

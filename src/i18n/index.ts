@@ -3,7 +3,8 @@ import { pt } from './pt';
 
 /**
  * To add French: write src/i18n/fr.ts with the same shape as en.ts, add `fr`
- * here and in LOCALES, and give every file in src/content/projects an `fr:` block.
+ * here and in LOCALES, give every file in src/content/projects an `fr:` block, and
+ * write the French text in src/i18n/privacy.ts.
  * The build stops with a clear message if something is missing.
  */
 export const LOCALES = ['en', 'pt'] as const;
@@ -30,6 +31,7 @@ const prefix = (locale: Locale) => (locale === DEFAULT_LOCALE ? '' : `/${locale}
 
 export const homePath = (locale: Locale, hash = '') => at(`${prefix(locale)}/${hash}`);
 export const workPath = (locale: Locale, slug: string) => at(`${prefix(locale)}/${t(locale).routes.work}/${slug}/`);
+export const privacyPath = (locale: Locale) => at(`${prefix(locale)}/${t(locale).routes.privacy}/`);
 export const notePath = (locale: Locale, slug: string) => at(`${prefix(locale)}/notes/${slug}/`);
 export const feedPath = (locale: Locale) => at(`${prefix(locale)}/rss.xml`);
 

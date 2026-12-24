@@ -52,10 +52,10 @@ text:
           folder in your own Google Drive, or to a small server that can’t open the file, behind a recovery code only you
           have.
         shots: [backup]
-      - title: A website that keeps the same promise
+      - title: A website that counts the days
         text: >-
-          The page sets no cookies, loads nothing from other companies and runs no scripts. The countdown, the calendar
-          and the phone you can press on it are HTML and CSS.
+          On the website, eight columns count down to the day a bill is due, and a year shows every date it comes back. The
+          countdown, the calendar and the phone you can press on it are HTML and CSS.
         shots: [year]
         big: true
   pt:
@@ -75,9 +75,9 @@ text:
           oculta no seu Google Drive ou para um servidor pequeno que não consegue abrir o arquivo, com um código de
           recuperação que só você tem.
         shots: [backup]
-      - title: Um site que cumpre a mesma promessa
+      - title: Um site que conta os dias
         text: >-
-          A página não usa cookies, não carrega nada de outras empresas e não roda nenhum script. A contagem, o calendário
-          e o celular em que dá para tocar são HTML e CSS.
+          No site, oito colunas contam os dias até o vencimento, e um ano inteiro mostra cada data em que a conta volta. A
+          contagem, o calendário e o celular em que dá para tocar são HTML e CSS.
         shots: [year]
         big: true
