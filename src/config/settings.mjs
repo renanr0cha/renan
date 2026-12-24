@@ -9,7 +9,7 @@ export const turnstileSiteKey = process.env.TURNSTILE_SITE_KEY ?? '';
 
 /** What the content security policy has to allow for them, and nothing more */
 export const policy = [
-  ...(analyticsToken ? [['script-src', 'https://static.cloudflareinsights.com/beacon.min.js'], ['connect-src', 'https://cloudflareinsights.com']] : []),
+  ...(analyticsToken ? [['script-src', 'https://static.cloudflareinsights.com'], ['connect-src', 'https://cloudflareinsights.com']] : []),
   ...(turnstileSiteKey ? [['script-src', 'https://challenges.cloudflare.com'], ['frame-src', 'https://challenges.cloudflare.com']] : []),
 ];
 
