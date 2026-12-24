@@ -47,7 +47,7 @@ date: 2027-01-15
 
 The Writing section, the page and the RSS feed appear by themselves. Give the Portuguese version the same file name and the two are linked. `draft: true` keeps a post out.
 
-**Add French.** Write `src/i18n/fr.ts` in the shape of `en.ts`, register it in `src/i18n/index.ts` (`LOCALES` and `dictionaries`), add `fr` to the sitemap in `astro.config.mjs`, give each project an `fr:` text and translate `src/i18n/privacy.ts`. The header and the wave assume two languages, so look at `Header.astro` and `Hero.astro` as well.
+**Add French.** Write `src/i18n/fr.ts` in the shape of `en.ts`, register it in `src/i18n/index.ts` (`LOCALES` and `dictionaries`), add its contact addresses to `worker/contact.js`, give each project an `fr:` text and translate `src/i18n/privacy.ts`. The header and the wave assume two languages, so look at `Header.astro` and `Hero.astro` as well.
 
 ## Put it online
 

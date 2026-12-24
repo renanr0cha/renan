@@ -29,6 +29,10 @@ shots:
       pt: "A parte da página que pergunta o que acontece quando não há mais ninguém online. Fantasminhas correm sobre linhas de texto."
 text:
   en:
+    search:
+      title: Typing Royale, a live typing race
+      description: >-
+        A free typing race in the browser for up to ten people. How Elixir and Phoenix keep everybody on one clock, and what happens when nobody is waiting.
     line: Up to ten people, one passage, and the first to finish wins.
     intro: >-
       A free typing race in the browser. Everybody gets the same passage at the same moment and sees how far the others
@@ -50,6 +54,10 @@ text:
         shots: [ghosts]
         big: true
   pt:
+    search:
+      title: Typing Royale, corrida de digitação
+      description: >-
+        Uma corrida de digitação gratuita no navegador, para até dez pessoas. Como Elixir e Phoenix mantêm todos no mesmo relógio, e o que fazer sem fila.
     line: Até dez pessoas, um texto, e quem terminar primeiro ganha.
     intro: >-
       Uma corrida de digitação gratuita no navegador. Todo mundo recebe o mesmo texto no mesmo instante e vê até onde os

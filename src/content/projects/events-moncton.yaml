@@ -18,6 +18,10 @@ shots:
       pt: "A primeira versão, de junho de 2024: um título, um filtro de eventos gratuitos, a escolha do mês e três cartões de eventos."
 text:
   en:
+    search:
+      title: Events Moncton, a site for what’s on
+      description: >-
+        Events Moncton gathers what’s on in Greater Moncton, free and paid, from many sources. Drawn in Figma, built with React, and now being rebuilt.
     line: What’s on in Greater Moncton, in one place.
     intro: >-
       When I arrived in Moncton I had a really hard time finding out what was happening in the city. The events are
@@ -34,6 +38,10 @@ text:
           Typing events in by hand doesn’t last. I’m rebuilding the site so that it collects them from several sources by
           itself. One of the best is a table that somebody posts on the Moncton subreddit every month.
   pt:
+    search:
+      title: Events Moncton, a agenda da cidade
+      description: >-
+        O Events Moncton junta os eventos da região de Moncton, pagos e gratuitos, de várias fontes. Desenhado no Figma, feito com React e agora em reconstrução.
     line: O que tem para fazer na região de Moncton, em um lugar só.
     intro: >-
       Quando cheguei a Moncton, tive muita dificuldade para descobrir o que acontecia na cidade. Os eventos ficam

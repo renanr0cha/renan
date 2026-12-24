@@ -34,9 +34,7 @@ export default defineConfig({
   devToolbar: { enabled: false },
   integrations: [
     headers,
-    sitemap({
-      filter: (page) => !page.includes('/404'),
-      i18n: { defaultLocale: 'en', locales: { en: 'en', pt: 'pt-BR' } },
-    }),
+    // Without the answers of the contact form. The pages themselves say which other language they exist in.
+    sitemap({ filter: (page) => !/\/404|\/(contact|contato)\/./.test(page) }),
   ],
 });

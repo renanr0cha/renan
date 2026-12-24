@@ -37,6 +37,10 @@ shots:
       pt: A tela de entrada com a marca Reviver, onde pacientes e cuidadores escolhem como entrar.
 text:
   en:
+    search:
+      title: Reviver, an app for Parkinson’s care
+      description: >-
+        An app made for a pilot with the Federal University of Amapá in Brazil: medicine reminders, symptoms over time, and one story for patient and caretaker.
     line: Medicine, symptoms and care for people with Parkinson’s, on one phone.
     intro: >-
       Reviver was made for a pilot programme with the Federal University of Amapá, in the Brazilian Amazon. It helps people
@@ -59,6 +63,10 @@ text:
           the buttons are large.
         shots: [login]
   pt:
+    search:
+      title: Reviver, app para quem tem Parkinson
+      description: >-
+        Aplicativo feito para um piloto com a Universidade Federal do Amapá: hora do remédio, sintomas ao longo do tempo, para o paciente e para quem cuida.
     line: Remédios, sintomas e cuidado para quem tem Parkinson, em um só celular.
     intro: >-
       O Reviver foi feito para um programa-piloto com a Universidade Federal do Amapá, na Amazônia. Ele ajuda quem tem

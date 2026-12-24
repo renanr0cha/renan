@@ -1,6 +1,6 @@
 ---
 import type { GetStaticPaths } from 'astro';
-import { LOCALES, homePath, localeParam, notePath, feedPath, t, workPath, type Locale } from '../../i18n';
+import { LOCALES, contactPath, homePath, localeParam, notePath, feedPath, t, workPath, type Locale } from '../../i18n';
 import { allProjects, noteSlug, notesIn } from '../../lib/content';
 import { person } from '../../config/site';
 import Page from '../../layouts/Page.astro';
@@ -108,6 +108,7 @@ const data = {
         </dd>
       </div>
     </dl>
+    <p class="need lead">{d.contact.need} <a href={contactPath(locale)}>{d.contact.title}</a>.</p>
   </section>
 
   {notes.length > 0 && (
@@ -143,6 +144,7 @@ const data = {
   dt { text-wrap: balance; grid-column: 1 / span 5; font: 800 clamp(1.4rem, 1.15rem + 1vw, 2rem)/1.1 var(--display); letter-spacing: -0.015em; }
   dd { grid-column: 6 / span 6; }
   .see { margin-top: 0.5rem; }
+  .need { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
 
   .notes ul { margin-block: 2rem; }
   .notes li { padding-block: 1.25rem; border-top: 1px solid var(--rule); max-width: 46rem; }

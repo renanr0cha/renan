@@ -36,6 +36,10 @@ shots:
       pt: "Uma princesa com sono sob a lua e a frase “After ten minutes, the stars go to sleep”."
 text:
   en:
+    search:
+      title: Princess Learning, a counting game
+      description: >-
+        A calm platform game for children from 4 to 7. It pauses for questions about numbers and words, read aloud in Brazilian Portuguese and French.
     line: A gentle game about counting stars, for ages 4 to 7.
     intro: >-
       The pictures in the night sky have gone out, and five princess sisters set off to light them again. It’s a platform
@@ -59,6 +63,10 @@ text:
         shots: [stars]
         big: true
   pt:
+    search:
+      title: Princess Learning, jogo de contar
+      description: >-
+        Um jogo de plataforma calmo para crianças de 4 a 7 anos, com perguntas sobre números e palavras, lidas em voz alta em português do Brasil e francês.
     line: Um jogo calmo de contar estrelas, para crianças de 4 a 7 anos.
     intro: >-
       Os desenhos do céu se apagaram, e cinco princesas irmãs saem para acendê-los de novo. É um jogo de plataforma que

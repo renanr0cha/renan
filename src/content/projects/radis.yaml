@@ -35,6 +35,10 @@ shots:
       pt: Um preço de prateleira de $15.99 entre o menor preço já pago, $14.99, e a média, $17.12.
 text:
   en:
+    search:
+      title: Radis, a grocery receipt and price app
+      description: >-
+        Radis reads Costco and Walmart Canada receipts with the phone’s camera and keeps a price history, so in the aisle you know whether a price is good.
     line: Reads your grocery receipts and remembers what you really paid.
     intro: >-
       Is $15.99 a good price for olive oil? Your old receipts know. Radis reads Costco and Walmart Canada receipts with
@@ -59,6 +63,10 @@ text:
         shots: [receipt]
         big: true
   pt:
+    search:
+      title: Radis, app de preços do mercado
+      description: >-
+        O Radis lê notas do Costco e do Walmart canadenses com a câmera do celular e guarda o histórico de preços, para você saber na hora se o preço é bom.
     line: Lê as notas do mercado e lembra quanto você pagou de verdade.
     intro: >-
       $15.99 é um bom preço para um azeite? As suas notas antigas sabem. O Radis lê notas do Costco e do Walmart

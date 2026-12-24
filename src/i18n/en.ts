@@ -5,7 +5,7 @@ export const en = {
   routes: { work: 'work', privacy: 'privacy', contact: 'contact', sent: 'sent', notSent: 'not-sent' },
 
   meta: {
-    title: 'Renan Rocha, software engineer and designer',
+    title: 'Renan Rocha, software engineer and designer near Moncton',
     description:
       'Brazilian software engineer and designer in the Moncton area, Canada. Apps, websites and games, from the first sketch to the server.',
     role: 'Software engineer and designer',
@@ -156,6 +156,7 @@ export const en = {
     copied: 'Copied',
     elsewhere: 'Elsewhere',
     form: 'Use the form',
+    need: 'Do you need something like this?',
     pageTitle: 'Contact Renan Rocha, software engineer near Moncton',
     description: 'Write to Renan Rocha about an app, a website or a game. Use the form or send an email, in English or Portuguese.',
     lead: 'Would you like something built, or do you have a question about something here? Tell me in a few sentences, in English or Portuguese.',

@@ -48,6 +48,10 @@ shots:
       pt: A tela de estatísticas, com a estimativa do IRCC para cada mês de envio desenhada em barras.
 text:
   en:
+    search:
+      title: Pousar, a PR application timeline app
+      description: >-
+        Pousar counts the days of a Canadian permanent residence application and puts IRCC’s times next to what other applicants report. Made with React Native.
     line: Counts the days of a Canadian permanent residence application.
     intro: >-
       Applying for permanent residence is mostly waiting. About ten dates matter, and between them nothing happens
@@ -78,6 +82,10 @@ text:
           account can be deleted in the app. IRCC’s figures may only be reused for non-commercial purposes, so Pousar
           is free, without ads.
   pt:
+    search:
+      title: Pousar, app para quem espera o PR
+      description: >-
+        O Pousar conta os dias do processo de residência permanente no Canadá e põe os prazos do IRCC ao lado do que outros candidatos relatam. Em React Native.
     line: Conta os dias de um processo de residência permanente no Canadá.
     intro: >-
       Pedir residência permanente é, na maior parte do tempo, esperar. Umas dez datas importam e, entre elas, passam

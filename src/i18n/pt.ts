@@ -7,7 +7,7 @@ export const pt: Dictionary = {
   routes: { work: 'projetos', privacy: 'privacidade', contact: 'contato', sent: 'enviada', notSent: 'nao-enviada' },
 
   meta: {
-    title: 'Renan Rocha, engenheiro de software e designer',
+    title: 'Renan Rocha, engenheiro de software e designer no Canadá',
     description:
       'Engenheiro de software e designer brasileiro na região de Moncton, no Canadá. Aplicativos, sites e jogos, do primeiro rascunho ao servidor.',
     role: 'Engenheiro de software e designer',
@@ -155,6 +155,7 @@ export const pt: Dictionary = {
     copied: 'Copiado',
     elsewhere: 'Outros lugares',
     form: 'Usar o formulário',
+    need: 'Precisa de algo assim?',
     pageTitle: 'Fale com Renan Rocha, engenheiro de software',
     description: 'Escreva para Renan Rocha sobre um aplicativo, um site ou um jogo. Use o formulário ou mande um e-mail, em português ou em inglês.',
     lead: 'Quer que eu faça alguma coisa, ou ficou com uma dúvida sobre algo daqui? Me conte em poucas frases, em português ou em inglês.',

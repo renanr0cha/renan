@@ -38,6 +38,10 @@ shots:
       pt: A extensão do navegador ao lado de um mapa, adicionando um mercado a um dia da viagem.
 text:
   en:
+    search:
+      title: Vagante, a trip planner that reads emails
+      description: >-
+        Vagante turns booking emails and PDFs into a trip, day by day. Claude, an AI model, reads them and you check the result. Built with Next.js.
     line: Drop in your booking emails and get a trip back.
     intro: >-
       The flight is in one email, the hotel in another, and the train ticket is in a language you don’t read. Vagante
@@ -62,6 +66,10 @@ text:
           Web Store yet.
         shots: [maps]
   pt:
+    search:
+      title: Vagante, planejador de viagens com IA
+      description: >-
+        O Vagante transforma e-mails e PDFs de reservas em uma viagem, dia a dia. O Claude, um modelo de IA, lê e você confere. Feito com Next.js.
     line: Jogue os e-mails das reservas e receba uma viagem pronta.
     intro: >-
       O voo está em um e-mail, o hotel em outro, e a passagem de trem veio em uma língua que você não lê. O Vagante lê os

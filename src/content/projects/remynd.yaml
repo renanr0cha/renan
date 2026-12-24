@@ -35,6 +35,10 @@ shots:
       pt: Um ano em doze colunas azuis com um ponto para cada data em que a conta se repete, 26 no total.
 text:
   en:
+    search:
+      title: Remynd, a private bill reminder app
+      description: >-
+        Remynd reminds you of a bill a week before, three days before, the day before and on the day, without an account or a bank login. iPhone and Android.
     line: Bill reminders that stay on your phone.
     intro: >-
       Remynd doesn’t want your bank login. It needs a name and a due date. The phone itself reminds you a week before,
@@ -59,6 +63,10 @@ text:
         shots: [year]
         big: true
   pt:
+    search:
+      title: Remynd, app de lembretes de contas
+      description: >-
+        O Remynd avisa da conta uma semana antes, três dias antes, na véspera e no dia, sem cadastro e sem a senha do banco. Para iPhone e Android.
     line: Lembretes de contas que não saem do seu celular.
     intro: >-
       O Remynd não quer a senha do seu banco. Ele só precisa de um nome e de uma data de vencimento. O próprio celular

@@ -1,7 +1,7 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import { Image } from 'astro:assets';
-import { LOCALES, homePath, localeParam, t, workPath, type Locale } from '../../../i18n';
+import { LOCALES, contactPath, homePath, localeParam, t, workPath, type Locale } from '../../../i18n';
 import { allProjects, storyOf } from '../../../lib/content';
 import { person } from '../../../config/site';
 import Page from '../../../layouts/Page.astro';
@@ -43,8 +43,8 @@ const data = {
 
 <Page
   locale={locale}
-  title={`${p.name}: ${story.line.replace(/\.$/, '')}`}
-  description={story.intro.length > 200 ? `${story.intro.slice(0, 197).replace(/\s\S*$/, '')}…` : story.intro}
+  title={`${story.search.title} | ${person.name}`}
+  description={story.search.description}
   alternates={alternates}
   preview={`/og/${project.id}.jpg`}
   data={data}
@@ -103,6 +103,8 @@ const data = {
       )}
     </div>
 
+    <p class="need wrap lead">{d.contact.need} <a href={contactPath(locale)}>{d.contact.title}</a>.</p>
+
     <nav class="next wrap" aria-label={d.project.next}>
       <p class="soft">{d.project.next}</p>
       <p class="name"><a href={workPath(locale, next.id)} data-bob>{next.data.name}</a></p>
@@ -153,7 +155,8 @@ const data = {
   .big .say p { grid-column: 6 / span 6; margin: 0; }
   .big .show { grid-column: 1 / -1; margin-top: clamp(1.75rem, 3vw, 2.75rem); }
 
-  .next { padding-top: var(--section); }
+  .need { padding-top: clamp(4rem, 8vw, 7.5rem); }
+  .next { padding-top: clamp(4rem, 8vw, 7.5rem); }
   .name { font: 850 clamp(2.6rem, 7vw, 6rem)/1 var(--display); letter-spacing: -0.02em; margin-block: 0.4rem 0.9rem; }
   .name a { color: inherit; text-decoration: none; }
   .name a:hover { text-decoration: underline; text-decoration-thickness: 0.07em; text-decoration-color: var(--guara); }

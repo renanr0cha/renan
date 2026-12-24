@@ -6,6 +6,8 @@ import { z } from 'astro/zod';
 const words = z.object({ en: z.string(), pt: z.string(), fr: z.string().optional() });
 
 const story = z.object({
+  /** What search engines and link previews show. Results cut off anything longer. */
+  search: z.object({ title: z.string().max(46), description: z.string().min(70).max(158) }),
   /** One sentence. Shown on the home page and under the name. */
   line: z.string(),
   /** What the project is for */

@@ -29,6 +29,10 @@ shots:
       pt: Um livro aberto conta a história de quatro amigos em Lisboa, Berlim, Toronto e São Paulo, com uma janela mostrando a hora em cada cidade.
 text:
   en:
+    search:
+      title: Zura, a book club for video games
+      description: >-
+        Zura helps a small group play the same video game, meet to talk about it and vote on the next one. It looks after the date, the spoilers and the vote.
     line: A book club, but for video games.
     intro: >-
       A small group plays the same game at home, meets to talk about it, then votes on the next one. Zura looks after what
@@ -50,6 +54,10 @@ text:
         shots: [clubs]
         big: true
   pt:
+    search:
+      title: Zura, clube do livro para videogames
+      description: >-
+        O Zura ajuda um grupo a jogar o mesmo jogo, se encontrar para conversar e votar no próximo. Ele cuida da data, dos spoilers e da votação.
     line: Um clube do livro, só que de videogame.
     intro: >-
       Um grupo pequeno joga o mesmo jogo em casa, se encontra para conversar e vota no próximo. O Zura cuida do que o

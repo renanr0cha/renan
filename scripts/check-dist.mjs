@@ -19,6 +19,7 @@ const all = (html, name) => [...html.matchAll(new RegExp(`<${name}(?=[\\s>])[^>]
 const files = walk(root);
 const pages = files.filter((f) => f.endsWith('.html'));
 const origin = new URL(attr(all(read(join(root, 'index.html')), 'link').find((l) => attr(l, 'rel') === 'canonical'), 'href')).origin;
+const sitemap = existsSync(join(root, 'sitemap-0.xml')) ? read(join(root, 'sitemap-0.xml')) : '';
 const html = new Map(pages.map((f) => [f, read(f)]));
 
 /** The file behind an address of our own, or nothing if it is not there */
@@ -31,6 +32,7 @@ function find(path) {
 }
 const sources = (tag) => [attr(tag, 'src'), ...(attr(tag, 'srcset') ?? '').split(',').map((s) => s.trim().split(' ')[0])].filter(Boolean);
 
+const titles = new Map(), descriptions = new Map();
 for (const [file, text] of html) {
   const links = all(text, 'link');
   const rel = (name) => links.filter((l) => attr(l, 'rel') === name);
@@ -79,7 +81,14 @@ for (const [file, text] of html) {
     const metas = all(text, 'meta');
     const picture = attr(metas.find((m) => attr(m, 'property') === 'og:image') ?? '', 'content');
     if (!picture || !picture.startsWith(origin) || !find(new URL(picture).pathname)) bad(file, `no preview picture at ${picture}`);
-    if (!attr(metas.find((m) => attr(m, 'name') === 'description') ?? '', 'content')) bad(file, 'no description');
+    const title = text.match(/<title>([^<]*)/)[1], description = attr(metas.find((m) => attr(m, 'name') === 'description') ?? '', 'content') ?? '';
+    const hidden = metas.some((m) => attr(m, 'name') === 'robots' && attr(m, 'content') === 'noindex');
+    if (title.length > 62) bad(file, `the title has ${title.length} characters, search results show about 60`);
+    if (!hidden && (description.length < 70 || description.length > 160)) bad(file, `the description has ${description.length} characters`);
+    for (const [seen, what] of [[titles, title], [descriptions, description]]) { if (seen.has(what)) bad(file, `same title or description as ${relative(root, seen.get(what))}`); seen.set(what, file); }
+    if (sitemap.includes(`<loc>${me}</loc>`) === hidden) bad(file, hidden ? 'is in the sitemap' : 'is not in the sitemap');
+    const levels = [...text.matchAll(/<h([1-6])[\s>]/g)].map((m) => Number(m[1]));
+    if (levels[0] !== 1 || levels.some((l, i) => i && l > levels[i - 1] + 1)) bad(file, `headings out of order: ${levels.join(' ')}`);
   }
 }
 
