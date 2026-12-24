@@ -5,6 +5,10 @@ status: beta
 platform:
   en: Any browser, with a physical keyboard
   pt: Qualquer navegador, com teclado físico
+type: VideoGame
+category: GameApplication
+browser: true
+free: true
 built: [Elixir, Phoenix, PostgreSQL, TypeScript]
 url: https://typing-royale.northedge.app/
 cover: top

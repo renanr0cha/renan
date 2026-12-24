@@ -5,6 +5,8 @@ status: live
 platform:
   en: Any browser
   pt: Qualquer navegador
+type: WebApplication
+category: SocialNetworkingApplication
 built: [Next.js, React, TypeScript, Tailwind CSS, Prisma, PostgreSQL]
 url: https://zura.northedge.app/
 cover: top

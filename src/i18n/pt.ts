@@ -161,6 +161,18 @@ export const pt: Dictionary = {
     lead: 'Quer que eu faça alguma coisa, ou ficou com uma dúvida sobre algo daqui? Me conte em poucas frases, em português ou em inglês.',
   },
 
+  questions: {
+    title: 'Antes de escrever',
+    list: [
+      ['O que você pode fazer para mim?', 'Aplicativos para iPhone e Android, sites e sistemas web, sistemas ao vivo para muita gente ao mesmo tempo, e jogos. Faço o design e o código, e depois posso cuidar do servidor. <a href="/pt/#work">Os projetos deste site</a> mostram cada tipo.'],
+      ['Eu trabalho com você ou com a Northedge?', 'Comigo, de qualquer jeito. Northedge é o estúdio com que eu publico. A <a href="https://northedge.app/faq/">página de perguntas</a> dele, em inglês, fala de preço, prazo e de quem é o código.'],
+      ['Onde você fica?', 'Perto de Moncton, em New Brunswick, no Canadá. A conversa e o trabalho acontecem pela internet.'],
+      ['Em que línguas você trabalha?', 'Português e inglês. Escreva na que for mais fácil para você.'],
+      ['Com o que você constrói?', 'Na web, TypeScript com React e Next.js, Vue e Nuxt, ou Astro. No celular, React Native e Expo. Elixir quando muita gente se conecta ao mesmo tempo, e Godot ou three.js para jogos.'],
+      ['O que eu devo escrever?', 'Algumas frases simples: o que as pessoas precisam conseguir fazer, quem são elas e o que já existe. Um rascunho ou uma planilha já ajuda.'],
+    ],
+  },
+
   form: {
     message: 'Sobre o que é?',
     name: 'Seu nome',

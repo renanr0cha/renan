@@ -5,6 +5,8 @@ status: pilot
 platform:
   en: Phone app
   pt: Aplicativo de celular
+type: MobileApplication
+category: HealthApplication
 built: [React Native, Expo, TypeScript, NativeBase]
 url: https://www2.unifap.br/reviver
 code: https://github.com/renanr0cha/reviver

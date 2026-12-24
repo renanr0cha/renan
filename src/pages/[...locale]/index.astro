@@ -2,7 +2,7 @@
 import type { GetStaticPaths } from 'astro';
 import { LOCALES, contactPath, homePath, localeParam, notePath, feedPath, t, workPath, type Locale } from '../../i18n';
 import { allProjects, noteSlug, notesIn } from '../../lib/content';
-import { person } from '../../config/site';
+import { profile } from '../../lib/data';
 import Page from '../../layouts/Page.astro';
 import Hero from '../../components/Hero.astro';
 import Entry from '../../components/Entry.astro';
@@ -22,28 +22,9 @@ const notes = await notesIn(locale);
 const alternates = Object.fromEntries(LOCALES.map((l) => [l, homePath(l)]));
 const day = new Intl.DateTimeFormat(d.lang, { dateStyle: 'long', timeZone: 'UTC' });
 
-const home = new URL(homePath('en'), Astro.site).href;
-const data = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Person',
-      '@id': `${home}#renan`,
-      name: person.name,
-      url: home,
-      jobTitle: d.meta.role,
-      description: d.meta.description,
-      email: `mailto:${person.email}`,
-      nationality: { '@type': 'Country', name: 'Brazil' },
-      worksFor: { '@type': 'Organization', name: person.job.name, url: person.job.url },
-      sameAs: person.links.map((l) => l.url),
-    },
-    { '@type': 'WebSite', name: person.name, url: new URL(homePath(locale), Astro.site).href, inLanguage: d.lang, author: { '@id': `${home}#renan` } },
-  ],
-};
 ---
 
-<Page locale={locale} title={d.meta.title} description={d.meta.description} alternates={alternates} data={data} wave>
+<Page locale={locale} title={d.meta.title} description={d.meta.description} alternates={alternates} data={profile(locale)} wave>
   <Hero locale={locale} />
 
   <section id="work" class="work wrap" aria-labelledby="work-title">

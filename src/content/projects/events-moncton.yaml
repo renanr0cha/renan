@@ -5,6 +5,8 @@ status: rebuilding
 platform:
   en: Any browser
   pt: Qualquer navegador
+type: WebApplication
+category: LifestyleApplication
 built: [React, TypeScript, Vite, Tailwind CSS]
 code: https://github.com/renanr0cha/events-moncton
 sampleData: false

@@ -104,7 +104,7 @@ const headers = existsSync(join(root, '_headers')) ? read(join(root, '_headers')
 for (const name of ['Content-Security-Policy', 'Strict-Transport-Security', 'X-Content-Type-Options', 'X-Frame-Options', 'Referrer-Policy', 'Permissions-Policy', 'Cross-Origin-Opener-Policy'])
   if (headers.split(`\n  ${name}: `).length !== 2) bad(join(root, '_headers'), `${name} should be there once`);
 if (/unsafe|\*[ ;]|https?:[ ;]/.test(headers.match(/Content-Security-Policy: (.*)/)?.[1] ?? '')) bad(join(root, '_headers'), 'the content security policy is too loose');
-for (const [what, from] of policy) if (!new RegExp(`${what} [^;\\n]*${RegExp.escape(from)}`).test(headers)) bad(join(root, '_headers'), `${what} does not allow ${from}`);
+for (const [what, from] of policy) if (!headers.split(/[;\n]/).some((part) => part.trim().split(' ')[0] === what && part.split(' ').includes(from))) bad(join(root, '_headers'), `${what} does not allow ${from}`);
 if (headers.split('\n').some((l) => l.length > 2000)) bad(join(root, '_headers'), 'Cloudflare drops lines over 2,000 characters');
 
 // Weight of the first view: the page, its styles and scripts (compressed), fonts, and pictures that are not lazy at their largest

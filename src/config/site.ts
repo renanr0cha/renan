@@ -28,6 +28,8 @@ export const person = {
   ],
   /** No link: comuniverse.com.br did not exist any more in December 2026. Add `url` if there is a new address. */
   job: { name: 'Comuniverse' } as { name: string; url?: string },
+  /** For search engines. The same tools as in `does` in src/i18n. */
+  skills: ['Product design', 'User interface design', 'TypeScript', 'React', 'Next.js', 'Vue', 'Nuxt', 'Astro', 'React Native', 'Expo', 'Node.js', 'SQL databases', 'Elixir', 'Godot', 'three.js'],
   studio: { name: 'Northedge', url: 'https://northedge.app/' },
 
   /** Put a file in src/assets/ and import it here to show a portrait beside "Two rivers" */

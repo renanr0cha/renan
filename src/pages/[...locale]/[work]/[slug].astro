@@ -3,6 +3,7 @@ import type { GetStaticPaths } from 'astro';
 import { Image } from 'astro:assets';
 import { LOCALES, contactPath, homePath, localeParam, t, workPath, type Locale } from '../../../i18n';
 import { allProjects, storyOf } from '../../../lib/content';
+import { software } from '../../../lib/data';
 import { person } from '../../../config/site';
 import Page from '../../../layouts/Page.astro';
 import Water from '../../../components/Water.astro';
@@ -29,16 +30,6 @@ const shot = (id: string) => {
 };
 const cover = shot(p.cover);
 const alternates = Object.fromEntries(LOCALES.map((l) => [l, workPath(l, project.id)]));
-const home = new URL(homePath('en'), Astro.site).href;
-const data = {
-  '@context': 'https://schema.org',
-  '@type': 'CreativeWork',
-  name: p.name,
-  description: story.line,
-  url: new URL(workPath(locale, project.id), Astro.site).href,
-  inLanguage: d.lang,
-  creator: { '@type': 'Person', '@id': `${home}#renan`, name: person.name, url: home },
-};
 ---
 
 <Page
@@ -47,7 +38,7 @@ const data = {
   description={story.search.description}
   alternates={alternates}
   preview={`/og/${project.id}.jpg`}
-  data={data}
+  data={software(project, locale)}
 >
   <article>
     <header class="head">

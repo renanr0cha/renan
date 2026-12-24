@@ -162,6 +162,19 @@ export const en = {
     lead: 'Would you like something built, or do you have a question about something here? Tell me in a few sentences, in English or Portuguese.',
   },
 
+  /** Answers may hold links. Say only what the site says elsewhere or what is certain. */
+  questions: {
+    title: 'Before you write',
+    list: [
+      ['What can you build for me?', 'Apps for iPhone and Android, websites and web apps, live systems for many people at once, and games. I do the design as well as the code, and I can run the server afterwards. <a href="/#work">The projects on this site</a> show each kind.'],
+      ['Do I work with you or with Northedge?', 'With me, either way. Northedge is the studio I publish under. Its <a href="https://northedge.app/faq/">questions page</a> talks about cost, time and who owns the code.'],
+      ['Where are you?', 'Near Moncton, New Brunswick, in Canada. The talking and the work happen online.'],
+      ['Which languages do you work in?', 'English and Portuguese. Write in the one that’s easier for you.'],
+      ['What do you build with?', 'For the web, TypeScript with React and Next.js, Vue and Nuxt, or Astro. For phones, React Native and Expo. Elixir when many people are connected at once, and Godot or three.js for games.'],
+      ['What should I write?', 'A few plain sentences: what people should be able to do, who they are, and what exists already. A sketch or a spreadsheet counts.'],
+    ] as [string, string][],
+  },
+
   form: {
     message: 'What is it about?',
     name: 'Your name',

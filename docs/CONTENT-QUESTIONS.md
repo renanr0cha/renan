@@ -52,3 +52,11 @@ The site reads well without these answers. Each one says where the answer goes. 
 
 21. **Which licence do you want?** `LICENSE` is still the Apache 2.0 text that came with the old template. It would let anyone reuse your texts and screenshots too. You may prefer it for the code only, or no licence.
 22. **French?** The site is ready for it. It needs a translation you trust: see "Add French" in the README.
+
+## The contact and privacy pages
+
+23. **Are the six answers on the contact page true?** I took them from the rest of the site. Two say a little more: that the work happens online, and that somebody who writes to Northedge works with you.
+    Where: `questions` in both language files.
+24. **Is the privacy page right about you?** It says that you're the person in charge of personal information, that Google hosts your mailbox, that you delete a message when asked, and that you answer within 30 days.
+    Where: `src/i18n/privacy.ts`.
+25. **Which mailbox should the form write to?** The site shows renanrochadev@gmail.com, but the form sends to support@northedge.app unless the secret `CONTACT_TO` says otherwise. See "The contact form" in the README.

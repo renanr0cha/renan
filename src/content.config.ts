@@ -29,6 +29,15 @@ const projects = defineCollection({
       /** A sentence of its own next to the status, for example who can sign up */
       statusNote: words.optional(),
       platform: words,
+      /** For search engines: what schema.org and app stores would call it */
+      type: z.enum(['MobileApplication', 'WebApplication', 'VideoGame']),
+      category: z.string(),
+      /** The phones it runs on, for apps: iOS, Android */
+      os: z.string().optional(),
+      /** A game that opens in the browser */
+      browser: z.boolean().default(false),
+      /** Only if the text says so */
+      free: z.boolean().default(false),
       built: z.array(z.string()),
       url: z.url().optional(),
       code: z.url().optional(),

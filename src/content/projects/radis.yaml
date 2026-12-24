@@ -5,6 +5,9 @@ status: stores
 platform:
   en: iPhone and Android
   pt: iPhone e Android
+type: MobileApplication
+os: iOS, Android
+category: ShoppingApplication
 built: [React Native, Expo, TypeScript, Fastify]
 url: https://radis.northedge.app/
 cover: top

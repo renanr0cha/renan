@@ -5,6 +5,9 @@ status: live
 platform:
   en: Any browser, by keyboard, touch or gamepad
   pt: Qualquer navegador, com teclado, toque ou controle
+type: VideoGame
+category: GameApplication
+browser: true
 built: [JavaScript, three.js, WebGL]
 url: https://bobbin.northedge.app/
 sampleData: false

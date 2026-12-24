@@ -5,6 +5,9 @@ status: testing
 platform:
   en: Android first. iPhone and iPad come later.
   pt: Primeiro Android. iPhone e iPad vêm depois.
+type: VideoGame
+os: Android
+category: GameApplication
 built: [Godot, GDScript]
 url: https://princess.northedge.app/
 sampleData: false

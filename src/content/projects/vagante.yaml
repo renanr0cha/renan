@@ -8,6 +8,8 @@ statusNote:
 platform:
   en: Any browser, with an extension for Chrome, Edge, Brave and Arc
   pt: Qualquer navegador, com uma extensão para Chrome, Edge, Brave e Arc
+type: WebApplication
+category: TravelApplication
 built: [Next.js, React, TypeScript, Drizzle, PostgreSQL, Claude]
 url: https://vagante.northedge.app/
 cover: top

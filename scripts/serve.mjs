@@ -13,7 +13,7 @@ const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=
 
 const rules = [];
 for (const line of (await readFile(join(root, '_headers'), 'utf8')).split('\n').filter((l) => l.trim() && !l.startsWith('#'))) {
-  if (/^\S/.test(line)) rules.push([new RegExp(`^${line.split('*').map(RegExp.escape).join('.*')}$`), []]);
+  if (/^\S/.test(line)) rules.push([new RegExp(`^${line.replaceAll('.', '\\.').replaceAll('*', '.*')}$`), []]);
   else rules.at(-1)[1].push(line.trim().split(/:\s*(.*)/));
 }
 

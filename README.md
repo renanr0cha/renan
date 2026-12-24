@@ -87,6 +87,17 @@ npm run build && npm run serve
 cp .dev.vars.example .dev.vars && npx wrangler dev
 ```
 
+## Search engines and AI assistants
+
+What the site does, and why (sources read in December 2026):
+
+- **Ordinary search work comes first.** Google's AI answers use pages from its normal index, and Google says no special files or markup are needed for them ([guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)). ChatGPT, Claude, Perplexity and Bing search the web too, so the same work counts there. Every project has its own title and description under `search` in its file, in both languages, and all text is in the HTML.
+- **`src/pages/robots.txt.ts` allows everyone and names the assistants' crawlers.** Names checked at [OpenAI](https://developers.openai.com/api/docs/bots), [Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler), [Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers), [Google](https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers), [Apple](https://support.apple.com/en-us/119829) and [Bing](https://blogs.bing.com/webmaster/May-2012/To-crawl-or-not-to-crawl,-that-is-BingBot-s-questi/). GPTBot, ClaudeBot, Google-Extended and Applebot-Extended decide about training models, the others about search and answers. To keep out of training without losing the answers, disallow only those four.
+- **`src/lib/data.ts` writes the facts of each page as schema.org data**: who Renan is, each project, and the questions on the contact page. The projects have no ratings, so they can't get Google's [software result](https://developers.google.com/search/docs/appearance/structured-data/software-app); don't invent one. Google no longer shows [FAQ results](https://developers.google.com/search/updates#removing-faq-rich-result) either, so the questions are there for readers.
+- **`llms.txt` and `llms-full.txt` are generated from the same texts.** Don't expect much: Google ignores them, and in a [study of 137,000 sites](https://ahrefs.com/blog/llmstxt-study/) 97% of these files got no requests at all.
+
+After the site goes online, add it to [Google Search Console](https://search.google.com/search-console) and [Bing Webmaster Tools](https://www.bing.com/webmasters) and give both the sitemap. Bing's tool also shows how often [Copilot cites the site](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/).
+
 ## Looking after it
 
 - CI runs the audit, types, build and checks on every pull request. Dependabot opens one grouped pull request a week for each of npm and GitHub Actions.

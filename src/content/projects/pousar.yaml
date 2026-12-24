@@ -5,6 +5,10 @@ status: stores
 platform:
   en: iPhone and Android
   pt: iPhone e Android
+type: MobileApplication
+os: iOS, Android
+category: UtilitiesApplication
+free: true
 built: [React Native, Expo, TypeScript, Hono, PostgreSQL]
 url: https://pousar.northedge.app/
 code: https://github.com/renanr0cha/timeline-ecopr
