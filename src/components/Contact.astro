@@ -1,0 +1,62 @@
+---
+import { contactPath, pick, privacyPath, t, type Locale } from '../i18n';
+import { person } from '../config/site';
+import Water from './Water.astro';
+
+interface Props { locale: Locale; brief?: boolean }
+const { locale, brief = false } = Astro.props;
+const d = t(locale);
+---
+
+<footer id={brief ? undefined : 'contact'} class:list={['contact', { brief }]}>
+  {!brief && <h2 class="wrap">{d.contact.title}</h2>}
+  <Water />
+  <div class="deep on-silt wrap">
+    {!brief && <Fragment>
+    <p class="mail"><a href={`mailto:${person.email}`}>{person.email}</a></p>
+    <p class="row">
+      <a class="button" href={contactPath(locale)}>{d.contact.form}</a>
+      <button class="button quiet" type="button" data-copy={person.email} data-done={d.contact.copied}>{d.contact.copy}</button>
+      <span class="soft">{d.contact.text}{person.availability && ` ${pick(person.availability, locale)}`}</span>
+    </p>
+    </Fragment>}
+    <ul class="links" aria-label={d.contact.elsewhere}>
+      {person.links.map((l) => <li><a href={l.url} rel="me">{l.label}</a></li>)}
+      <li><a href={person.studio.url}>{person.studio.name}</a></li>
+    </ul>
+    <p class="small soft">
+      <a href={privacyPath(locale)}>{d.footer.privacy}</a>
+      <a href="https://github.com/renanr0cha/renan">{d.footer.source}</a>
+    </p>
+  </div>
+</footer>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-copy]');
+  const label = button?.textContent ?? '';
+  let back = 0;
+  if (!navigator.clipboard) button?.remove();
+  button?.addEventListener('click', async () => {
+    await navigator.clipboard.writeText(button.dataset.copy!);
+    button.textContent = button.dataset.done!;
+    clearTimeout(back);
+    back = window.setTimeout(() => { button.textContent = label; }, 2500);
+  });
+  // Screen readers hear the change
+  button?.setAttribute('aria-live', 'polite');
+</script>
+
+<style>
+  .contact { margin-top: var(--section); }
+  .contact { position: relative; isolation: isolate; --water: clamp(2.5rem, 8vw, 7.5rem); }
+  /* The letters stand in the river up to their ankles */
+  h2 { font-size: clamp(2rem, 12.2vw, 11rem); letter-spacing: -0.02em; line-height: 0.9; white-space: nowrap; position: relative; z-index: -1; margin-bottom: calc(var(--water) * -0.36 - 0.12em); }
+  .deep { background: var(--silt-deep); padding-block: clamp(1.5rem, 4vw, 3.5rem) 2rem; margin-top: -1px; }
+  .mail { font: 750 clamp(0.9rem, 5vw, 3rem)/1.2 var(--display); letter-spacing: -0.02em; overflow-wrap: anywhere; }
+  .mail a { text-decoration-thickness: 0.06em; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 1.5rem; }
+  .brief .links { margin-top: 0; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.25rem 2rem; margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+  .links a, .small a { display: inline-block; padding-block: 0.5rem; }
+  .small { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; margin-top: 1rem; font-size: 1rem; }
+</style>

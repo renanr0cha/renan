@@ -1,0 +1,27 @@
+---
+import { LOCALES, homePath, t } from '../i18n';
+import Page from '../layouts/Page.astro';
+
+const words = {
+  en: { title: 'Nothing floats here', text: 'This address doesn’t lead anywhere. The page may have moved downstream.', home: 'Go to the start' },
+  pt: { title: 'Nada boiando aqui', text: 'Este endereço não leva a lugar nenhum. A página pode ter descido o rio.', home: 'Ir para o início' },
+};
+---
+
+<Page locale="en" title="Page not found. Página não encontrada." description={words.en.text} alternates={{ en: homePath('en'), pt: homePath('pt') }}>
+  <section class="lost wrap">
+    {LOCALES.map((l) => (
+      <div lang={t(l).lang}>
+        {l === 'en' ? <h1>{words[l].title}</h1> : <h2>{words[l].title}</h2>}
+        <p class="lead soft">{words[l].text}</p>
+        <p><a href={homePath(l)}>{words[l].home}</a></p>
+      </div>
+    ))}
+  </section>
+</Page>
+
+<style>
+  .lost { padding-top: clamp(9rem, 22vh, 14rem); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 4rem var(--gap); }
+  h1, h2 { font-size: clamp(2.6rem, 6vw, 5rem); }
+  .lead { margin-block: 1.25rem; }
+</style>

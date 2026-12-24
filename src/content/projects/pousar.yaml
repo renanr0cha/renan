@@ -1,0 +1,121 @@
+name: Pousar
+order: 1
+group: canada
+status: stores
+platform:
+  en: iPhone and Android
+  pt: iPhone e Android
+type: MobileApplication
+os: iOS, Android
+category: UtilitiesApplication
+free: true
+built: [React Native, Expo, TypeScript, Hono, PostgreSQL]
+url: https://pousar.northedge.app/
+code: https://github.com/renanr0cha/timeline-ecopr
+cover: top
+shots:
+  - id: top
+    src: ../../assets/work/pousar-top.webp
+    kind: page
+    alt:
+      en: "The Pousar website. A curve of thin coloured lines, one for each day of a sample application, under the words: Your PR application, day by day."
+      pt: "O site do Pousar. Uma curva de linhas finas e coloridas, uma para cada dia de um processo de exemplo, sob o título “Your PR application, day by day”."
+  - id: days
+    src: ../../assets/work/pousar-days.webp
+    kind: page
+    alt:
+      en: A vertical ruler with one line per day. The number 26 marks a gap of 26 days between two steps, and a phone beside it shows what the app says on day 26.
+      pt: Uma régua vertical com uma linha por dia. O número 26 marca um intervalo de 26 dias entre duas etapas, e um celular ao lado mostra o que o aplicativo diz no dia 26.
+  - id: figures
+    src: ../../assets/work/pousar-figures.webp
+    kind: page
+    alt:
+      en: "Three bars compared: 133 days for you, about 156 for other users, and about three months left according to IRCC."
+      pt: "Três barras comparadas: 133 dias para você, cerca de 156 para outras pessoas e cerca de três meses restantes segundo o IRCC."
+  - id: home
+    src: ../../assets/work/pousar-app-home.webp
+    kind: phone
+    alt:
+      en: The list of steps in the app, from submission to background check, each with its date and how many days ago it was.
+      pt: A lista de etapas no aplicativo, do envio à verificação de antecedentes, cada uma com a data e há quantos dias aconteceu.
+  - id: timeline
+    src: ../../assets/work/pousar-app-timeline.webp
+    kind: phone
+    alt:
+      en: The app’s first screen, with the current step, 133 days so far, and IRCC’s estimate of about three months left.
+      pt: A primeira tela do aplicativo, com a etapa atual, 133 dias até agora e a estimativa do IRCC de cerca de três meses restantes.
+  - id: estimate
+    src: ../../assets/work/pousar-app-estimate.webp
+    kind: phone
+    alt:
+      en: The statistics screen, with IRCC’s estimate for each application month drawn as bars.
+      pt: A tela de estatísticas, com a estimativa do IRCC para cada mês de envio desenhada em barras.
+text:
+  en:
+    search:
+      title: Pousar, a PR application timeline app
+      description: >-
+        Pousar counts the days of a Canadian permanent residence application and puts IRCC’s times next to what other applicants report. Made with React Native.
+    line: Counts the days of a Canadian permanent residence application.
+    intro: >-
+      Applying for permanent residence is mostly waiting. About ten dates matter, and between them nothing happens
+      for weeks. Pousar keeps the dates, counts the days, and puts what the government publishes next to what other
+      applicants report. The name is Portuguese for landing, the way a bird does when the flight is over.
+    sections:
+      - title: Two numbers that never get mixed
+        text: >-
+          The immigration department, IRCC, publishes how many months are left until a decision. Other applicants can
+          share how many days each step took them. Those are different things, so the app shows them side by side, each
+          with its source, and never blends them into one hopeful number.
+        shots: [figures]
+      - title: When there’s no answer, it says so
+        text: >-
+          Community figures for a month appear only after at least five people have reported that step. Until then the
+          app says there isn’t enough data. When IRCC gives everybody the same figure, it says that as well, so nobody
+          mistakes it for their place in the queue.
+        shots: [timeline, home, estimate]
+      - title: A wait drawn to scale
+        text: >-
+          On the website, one sample application is drawn as 231 lines, one per day. On eleven of them something
+          happens. You scroll through the other 220, which is the point.
+        shots: [days]
+        big: true
+      - title: It asks for very little
+        text: >-
+          No name, no application number. Sharing your dates is a question with nothing selected in advance, and the
+          account can be deleted in the app. IRCC’s figures may only be reused for non-commercial purposes, so Pousar
+          is free, without ads.
+  pt:
+    search:
+      title: Pousar, app para quem espera o PR
+      description: >-
+        O Pousar conta os dias do processo de residência permanente no Canadá e põe os prazos do IRCC ao lado do que outros candidatos relatam. Em React Native.
+    line: Conta os dias de um processo de residência permanente no Canadá.
+    intro: >-
+      Pedir residência permanente é, na maior parte do tempo, esperar. Umas dez datas importam e, entre elas, passam
+      semanas sem nada acontecer. O Pousar guarda as datas, conta os dias e coloca o que o governo publica ao lado do
+      que outras pessoas relatam. O nome é isso mesmo: o que o pássaro faz quando o voo termina.
+    sections:
+      - title: Dois números que nunca se misturam
+        text: >-
+          O departamento de imigração, o IRCC, publica quantos meses faltam para uma decisão. Outras pessoas podem
+          compartilhar quantos dias cada etapa levou. São coisas diferentes, então o aplicativo mostra as duas lado a
+          lado, cada uma com a sua fonte, sem fazer uma média otimista.
+        shots: [figures]
+      - title: Quando não há resposta, ele diz
+        text: >-
+          Os números da comunidade só aparecem depois que pelo menos cinco pessoas informaram aquela etapa no mês.
+          Antes disso, o aplicativo avisa que faltam dados. Quando o IRCC dá o mesmo número para todo mundo, ele avisa
+          também, para ninguém achar que aquilo é o seu lugar na fila.
+        shots: [timeline, home, estimate]
+      - title: Uma espera em escala real
+        text: >-
+          No site, um processo de exemplo está desenhado em 231 linhas, uma por dia. Em onze delas acontece alguma
+          coisa. As outras 220 você atravessa rolando a página, e a ideia é essa.
+        shots: [days]
+        big: true
+      - title: Ele pede muito pouco
+        text: >-
+          Nem nome nem número do processo. Compartilhar as datas é uma pergunta sem nada marcado de antemão, e dá para
+          apagar a conta no próprio aplicativo. Os dados do IRCC só podem ser reaproveitados sem fins comerciais, por
+          isso o Pousar é gratuito e sem anúncios.

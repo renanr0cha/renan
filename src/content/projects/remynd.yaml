@@ -1,0 +1,94 @@
+name: Remynd
+order: 3
+group: canada
+status: stores
+platform:
+  en: iPhone and Android
+  pt: iPhone e Android
+type: MobileApplication
+os: iOS, Android
+category: FinanceApplication
+built: [React Native, Expo, TypeScript, Fastify]
+url: https://remynd.northedge.app/
+cover: top
+shots:
+  - id: top
+    src: ../../assets/work/remynd-top.webp
+    kind: page
+    alt:
+      en: The Remynd website. Eight blue columns count down from seven days to an orange sun on the due date, with four reminders on a phone’s lock screen.
+      pt: O site do Remynd. Oito colunas azuis contam de sete dias até um sol laranja no vencimento, com quatro lembretes na tela bloqueada de um celular.
+  - id: bill
+    src: ../../assets/work/remynd-bill.webp
+    kind: page
+    alt:
+      en: The form for adding a bill on a phone, beside the five moments in the life of that bill.
+      pt: O formulário para adicionar uma conta no celular, ao lado dos cinco momentos na vida dessa conta.
+  - id: backup
+    src: ../../assets/work/remynd-backup.webp
+    kind: page
+    alt:
+      en: "A phone with three bills on a dark blue page. Next to it, where a server would be, the words: Nothing out here."
+      pt: "Um celular com três contas em uma página azul-escura. Ao lado, onde estaria um servidor, a frase “Nothing out here”."
+  - id: year
+    src: ../../assets/work/remynd-year.webp
+    kind: page
+    alt:
+      en: A year of twelve blue columns with a dot for every date a bill repeats, 26 in all.
+      pt: Um ano em doze colunas azuis com um ponto para cada data em que a conta se repete, 26 no total.
+text:
+  en:
+    search:
+      title: Remynd, a private bill reminder app
+      description: >-
+        Remynd reminds you of a bill a week before, three days before, the day before and on the day, without an account or a bank login. iPhone and Android.
+    line: Bill reminders that stay on your phone.
+    intro: >-
+      Remynd doesn’t want your bank login. It needs a name and a due date. The phone itself reminds you a week before,
+      three days before, the day before and on the day, so it works without a connection and without an account.
+    sections:
+      - title: Paste the email, skip the form
+        text: >-
+          Copy a statement email, in English or French, and Remynd finds the amount, the due date and the last four digits
+          of the card. The rest of the text is thrown away on the phone, where it was read. You check the result before
+          anything is saved.
+        shots: [bill]
+      - title: And if the phone is lost?
+        text: >-
+          Without an account, the only copy is on the phone. Backup is a choice, and always encrypted. It goes to a hidden
+          folder in your own Google Drive, or to a small server that can’t open the file, behind a recovery code only you
+          have.
+        shots: [backup]
+      - title: A website that counts the days
+        text: >-
+          On the website, eight columns count down to the day a bill is due, and a year shows every date it comes back. The
+          countdown, the calendar and the phone you can press on it are HTML and CSS.
+        shots: [year]
+        big: true
+  pt:
+    search:
+      title: Remynd, app de lembretes de contas
+      description: >-
+        O Remynd avisa da conta uma semana antes, três dias antes, na véspera e no dia, sem cadastro e sem a senha do banco. Para iPhone e Android.
+    line: Lembretes de contas que não saem do seu celular.
+    intro: >-
+      O Remynd não quer a senha do seu banco. Ele só precisa de um nome e de uma data de vencimento. O próprio celular
+      avisa uma semana antes, três dias antes, na véspera e no dia, então funciona sem internet e sem cadastro.
+    sections:
+      - title: Cole o e-mail, pule o formulário
+        text: >-
+          Copie o e-mail da fatura, em inglês ou francês, e o Remynd encontra o valor, o vencimento e os quatro últimos
+          dígitos do cartão. O resto do texto é descartado ali mesmo, no celular. Você confere antes de salvar.
+        shots: [bill]
+      - title: E se eu perder o celular?
+        text: >-
+          Sem conta, a única cópia está no aparelho. O backup é opcional e sempre criptografado. Ele vai para uma pasta
+          oculta no seu Google Drive ou para um servidor pequeno que não consegue abrir o arquivo, com um código de
+          recuperação que só você tem.
+        shots: [backup]
+      - title: Um site que conta os dias
+        text: >-
+          No site, oito colunas contam os dias até o vencimento, e um ano inteiro mostra cada data em que a conta volta. A
+          contagem, o calendário e o celular em que dá para tocar são HTML e CSS.
+        shots: [year]
+        big: true

@@ -1,0 +1,94 @@
+name: Princess Learning
+order: 9
+group: children
+status: testing
+platform:
+  en: Android first. iPhone and iPad come later.
+  pt: Primeiro Android. iPhone e iPad vêm depois.
+type: VideoGame
+os: Android
+category: GameApplication
+built: [Godot, GDScript]
+url: https://princess.northedge.app/
+sampleData: false
+cover: top
+shots:
+  - id: top
+    src: ../../assets/work/princess-top.webp
+    kind: page
+    alt:
+      en: The website of Princess Learning Adventures, with five princesses in front of an open pop-up book and star pictures in a purple sky.
+      pt: O site do Princess Learning Adventures, com cinco princesas diante de um livro pop-up aberto e desenhos de estrelas em um céu roxo.
+  - id: stars
+    src: ../../assets/work/princess-stars.webp
+    kind: page
+    alt:
+      en: A princess walks through a meadow collecting stars. In the sky above her, stars join up into a rabbit.
+      pt: Uma princesa anda por um campo juntando estrelas. No céu, as estrelas se ligam e formam uma coelha.
+  - id: question
+    src: ../../assets/work/princess-question.webp
+    kind: page
+    alt:
+      en: "A question from the game: four apples, and the numbers two to six to choose from."
+      pt: "Uma pergunta do jogo: quatro maçãs e os números de dois a seis para escolher."
+  - id: sleep
+    src: ../../assets/work/princess-sleep.webp
+    kind: page
+    alt:
+      en: "A sleepy princess under a moon, with the words: After ten minutes, the stars go to sleep."
+      pt: "Uma princesa com sono sob a lua e a frase “After ten minutes, the stars go to sleep”."
+text:
+  en:
+    search:
+      title: Princess Learning, a counting game
+      description: >-
+        A calm platform game for children from 4 to 7. It pauses for questions about numbers and words, read aloud in Brazilian Portuguese and French.
+    line: A gentle game about counting stars, for ages 4 to 7.
+    intro: >-
+      The pictures in the night sky have gone out, and five princess sisters set off to light them again. It’s a platform
+      game that pauses for short questions about numbers and words. It speaks Brazilian Portuguese and French, and every
+      word is read aloud, so a child doesn’t need to read.
+    sections:
+      - title: There’s no way to lose
+        text: >-
+          No lives, no countdown, no game over. A missed jump goes back to the last safe ledge. A wrong answer fades, a kind
+          voice counts along, and after two misses the right one glows.
+        shots: [question]
+      - title: It says good night
+        text: >-
+          After ten minutes, at the end of a level, the stars go to sleep. Parents can choose 5, 10 or 15 minutes, or turn it
+          off. It’s a suggestion and not a lock, so a child can still press play again.
+        shots: [sleep]
+      - title: Try a level before there’s a store
+        text: >-
+          The website has the second level of the game, tile for tile, so parents can see what it’s like today. The game
+          works offline, has no ads and collects nothing.
+        shots: [stars]
+        big: true
+  pt:
+    search:
+      title: Princess Learning, jogo de contar
+      description: >-
+        Um jogo de plataforma calmo para crianças de 4 a 7 anos, com perguntas sobre números e palavras, lidas em voz alta em português do Brasil e francês.
+    line: Um jogo calmo de contar estrelas, para crianças de 4 a 7 anos.
+    intro: >-
+      Os desenhos do céu se apagaram, e cinco princesas irmãs saem para acendê-los de novo. É um jogo de plataforma que
+      para de vez em quando para uma pergunta curta, de números ou de palavras. Ele fala português do Brasil e francês, e
+      tudo é lido em voz alta, então a criança não precisa saber ler.
+    sections:
+      - title: Não tem como perder
+        text: >-
+          Sem vidas, sem contagem regressiva, sem “game over”. Quem erra o pulo volta para o último lugar seguro. A resposta
+          errada some devagar, uma voz carinhosa conta junto e, depois de dois erros, a certa brilha.
+        shots: [question]
+      - title: Ele dá boa-noite
+        text: >-
+          Depois de dez minutos, no fim de uma fase, as estrelas vão dormir. Os pais escolhem 5, 10 ou 15 minutos, ou desligam
+          isso. É uma sugestão e não uma trava, então a criança ainda pode jogar mais uma.
+        shots: [sleep]
+      - title: Dá para jogar uma fase antes de ir para as lojas
+        text: >-
+          O site tem a segunda fase do jogo, bloco por bloco, para os pais verem como ele é hoje. O jogo funciona sem
+          internet, não tem anúncios e não coleta nada.
+        shots: [stars]
+        big: true

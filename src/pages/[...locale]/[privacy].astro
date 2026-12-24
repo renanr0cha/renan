@@ -1,0 +1,39 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { LOCALES, localeParam, privacyPath, t, type Locale } from '../../i18n';
+import { CHANGED, privacy } from '../../i18n/privacy';
+import { person } from '../../config/site';
+import Page from '../../layouts/Page.astro';
+
+export const getStaticPaths = (() => LOCALES.map((locale) => ({ params: { locale: localeParam(locale), privacy: t(locale).routes.privacy }, props: { locale } }))) satisfies GetStaticPaths;
+
+const { locale } = Astro.props as { locale: Locale };
+const p = privacy(locale);
+const alternates = Object.fromEntries(LOCALES.map((l) => [l, privacyPath(l)]));
+---
+
+<Page locale={locale} title={`${p.title}, ${person.name}`} description={p.description} alternates={alternates}>
+  <article class="wrap">
+    <h1>{p.title}</h1>
+    <p class="lead soft">{p.lead}</p>
+    {p.sections.map(([title, paragraphs]) => (
+      <section>
+        <h2>{title}</h2>
+        <div>{paragraphs.map((text) => <p set:html={text} />)}</div>
+      </section>
+    ))}
+    <p class="soft changed">{p.changed}: <time datetime={CHANGED.toISOString().slice(0, 10)}>{new Intl.DateTimeFormat(t(locale).lang === 'en' ? 'en-CA' : t(locale).lang, { dateStyle: 'long', timeZone: 'UTC' }).format(CHANGED)}</time></p>
+  </article>
+</Page>
+
+<style>
+  article { padding-top: clamp(9rem, 20vh, 13rem); }
+  h1 { font-size: clamp(2.35rem, 8vw, 7rem); letter-spacing: -0.025em; }
+  .lead { margin-block: 1.25rem clamp(2.5rem, 5vw, 4.5rem); max-width: 40rem; }
+  section { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); padding-block: clamp(1.5rem, 2.6vw, 2.25rem); border-top: 1px solid var(--rule); }
+  h2 { grid-column: 1 / span 5; font-size: clamp(1.4rem, 1.15rem + 1vw, 2rem); letter-spacing: -0.015em; line-height: 1.1; }
+  div { grid-column: 6 / span 7; }
+  div :global(p + p) { margin-top: 0.8em; }
+  .changed { padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+  @media (max-width: 56rem) { section { display: block; } div { margin-top: 0.6rem; } }
+</style>

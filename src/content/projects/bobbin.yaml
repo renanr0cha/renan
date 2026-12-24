@@ -1,0 +1,90 @@
+name: Bobbin
+order: 8
+group: children
+status: live
+platform:
+  en: Any browser, by keyboard, touch or gamepad
+  pt: Qualquer navegador, com teclado, toque ou controle
+type: VideoGame
+category: GameApplication
+browser: true
+built: [JavaScript, three.js, WebGL]
+url: https://bobbin.northedge.app/
+sampleData: false
+cover: title
+shots:
+  - id: title
+    src: ../../assets/work/bobbin-title.webp
+    kind: page
+    alt:
+      en: The title screen of Bobbin and the Chilly Moth. A knitted rabbit stands on a patchwork meadow with woollen trees.
+      pt: A tela inicial de Bobbin and the Chilly Moth. Um coelho de tricô em um campo de retalhos, com árvores de lã.
+  - id: paper
+    src: ../../assets/work/bobbin-paper.webp
+    kind: page
+    alt:
+      en: A bay made of cut paper, with folded boats, corrugated cardboard cliffs and paper waves.
+      pt: Uma baía de papel recortado, com barcos dobrados, barrancos de papelão e ondas de papel.
+  - id: toybox
+    src: ../../assets/work/bobbin-toybox.webp
+    kind: page
+    alt:
+      en: A world of painted wooden toys. Bobbin waits beside a small red train on a wooden track.
+      pt: Um mundo de brinquedos de madeira pintada. Bobbin espera ao lado de um trenzinho vermelho nos trilhos.
+  - id: chalk
+    src: ../../assets/work/bobbin-chalk.webp
+    kind: page
+    alt:
+      en: A night world drawn in chalk on a green blackboard, with striped trees and yellow stars.
+      pt: Um mundo noturno desenhado com giz em um quadro-negro, com árvores listradas e estrelas amarelas.
+text:
+  en:
+    search:
+      title: Bobbin, a 3D browser game for kids
+      description: >-
+        How I built Bobbin, a 3D platform game for children that opens in the browser: eight worlds in three.js, help that comes by itself, and a second player.
+    line: A 3D platform game in worlds made by hand.
+    intro: >-
+      Bobbin is a knitted rabbit on his way to find out why nobody came to his party. He runs, jumps and flutters through
+      eight worlds, straight in the browser, with nothing to install. After the first visit it even plays without the
+      internet.
+    sections:
+      - title: The material makes the rules
+        text: >-
+          Each world is made of something, and that decides how it plays. Paper moves with the tide. Dough rises if you wait.
+          In the chalk world, Bobbin draws the road in the air.
+        shots: [paper, chalk]
+      - title: Help that comes by itself
+        text: >-
+          After three falls near the same place, a pair of wings hangs beside Bobbin. With them, holding jump flies up and up.
+          A child who would rather do without walks past, and they’re gone. Nobody has to find a menu and ask for easy mode.
+        shots: [toybox]
+      - title: A second player who can’t be hurt
+        text: >-
+          Somebody else can fly Pom, a pompom with felt wings who picks up buttons and lifts Bobbin by the ears. Pom goes
+          through everything, so the youngest can join in and never holds anyone up.
+  pt:
+    search:
+      title: Bobbin, jogo 3D infantil no navegador
+      description: >-
+        Como fiz o Bobbin, um jogo de plataforma 3D para crianças que abre no navegador: oito mundos em three.js, ajuda que vem sozinha e um segundo jogador.
+    line: Um jogo de plataforma 3D em mundos feitos à mão.
+    intro: >-
+      Bobbin é um coelho de tricô que quer descobrir por que ninguém foi à festa dele. Ele corre, pula e plana por oito
+      mundos, direto no navegador, sem instalar nada. Depois da primeira visita, funciona até sem internet.
+    sections:
+      - title: O material faz as regras
+        text: >-
+          Cada mundo é feito de alguma coisa, e isso decide como se joga. O papel se mexe com a maré. A massa cresce se você
+          espera. No mundo de giz, Bobbin desenha o caminho no ar.
+        shots: [paper, chalk]
+      - title: Uma ajuda que vem sozinha
+        text: >-
+          Depois de três quedas perto do mesmo lugar, aparece um par de asas ao lado do Bobbin. Com elas, segurar o pulo faz
+          voar cada vez mais alto. Quem prefere sem passa direto, e elas somem. Ninguém precisa achar um menu e pedir o modo
+          fácil.
+        shots: [toybox]
+      - title: Um segundo jogador que não se machuca
+        text: >-
+          Outra pessoa pode voar com o Pom, um pompom de asas de feltro que junta botões e levanta o Bobbin pelas orelhas. O
+          Pom atravessa tudo, então o menor da casa brinca junto e nunca atrasa ninguém.

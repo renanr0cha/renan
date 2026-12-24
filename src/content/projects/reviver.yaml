@@ -1,0 +1,93 @@
+name: Reviver
+order: 10
+group: health
+status: pilot
+platform:
+  en: Phone app
+  pt: Aplicativo de celular
+type: MobileApplication
+category: HealthApplication
+built: [React Native, Expo, TypeScript, NativeBase]
+url: https://www2.unifap.br/reviver
+code: https://github.com/renanr0cha/reviver
+demo: https://www.youtube.com/playlist?list=PLBa-HK19NIneWzYEasD6xhbNWtao82FUF
+cover: medicines
+shots:
+  - id: medicines
+    src: ../../assets/work/reviver-medicines.webp
+    kind: phone
+    alt:
+      en: The list of medicines, each with its dose, its hours and how many are left.
+      pt: A lista de medicamentos, cada um com a dose, os horários e quantos ainda restam.
+  - id: test
+    src: ../../assets/work/reviver-test.webp
+    kind: phone
+    alt:
+      en: "Instructions for a finger-tapping test: tap the orange button as fast as you can for 15 seconds."
+      pt: "Instruções do teste de Finger Tap: apertar o botão laranja o mais rápido possível durante 15 segundos."
+  - id: progress
+    src: ../../assets/work/reviver-progress.webp
+    kind: phone
+    alt:
+      en: Charts of oxygen saturation, blood sugar and mood between April and June 2023.
+      pt: Gráficos de saturação, glicemia e humor entre abril e junho de 2023.
+  - id: login
+    src: ../../assets/work/reviver-login.webp
+    kind: phone
+    alt:
+      en: The sign-in screen with the Reviver logo, where patients and caretakers choose how to enter.
+      pt: A tela de entrada com a marca Reviver, onde pacientes e cuidadores escolhem como entrar.
+text:
+  en:
+    search:
+      title: Reviver, an app for Parkinson’s care
+      description: >-
+        An app made for a pilot with the Federal University of Amapá in Brazil: medicine reminders, symptoms over time, and one story for patient and caretaker.
+    line: Medicine, symptoms and care for people with Parkinson’s, on one phone.
+    intro: >-
+      Reviver was made for a pilot programme with the Federal University of Amapá, in the Brazilian Amazon. It helps people
+      with Parkinson’s keep to their treatment, and helps the people who care for them see how they’re doing.
+    sections:
+      - title: Medicine at the right hour
+        text: >-
+          Each medicine has its dose and its hours, and the phone gives a reminder when it’s time. It also counts what’s left
+          in the box and warns before it runs out.
+        shots: [medicines]
+      - title: Symptoms you can follow
+        text: >-
+          Short forms record mood, physical state and symptoms, following the UPDRS, the rating scale used for Parkinson’s. A
+          finger-tapping test takes 15 seconds. Charts show how all of it changes over the weeks.
+        shots: [test, progress]
+      - title: Made for two people
+        text: >-
+          Patients and caretakers sign in to the same story from different sides. A caretaker can fill things in for the
+          patient and see the current state. Most of the people it was designed for are older, so the screens stay clean and
+          the buttons are large.
+        shots: [login]
+  pt:
+    search:
+      title: Reviver, app para quem tem Parkinson
+      description: >-
+        Aplicativo feito para um piloto com a Universidade Federal do Amapá: hora do remédio, sintomas ao longo do tempo, para o paciente e para quem cuida.
+    line: Remédios, sintomas e cuidado para quem tem Parkinson, em um só celular.
+    intro: >-
+      O Reviver foi feito para um programa-piloto com a Universidade Federal do Amapá, na Amazônia. Ele ajuda quem tem
+      Parkinson a seguir o tratamento e ajuda quem cuida a ver como a pessoa está.
+    sections:
+      - title: O remédio na hora certa
+        text: >-
+          Cada medicamento tem sua dose e seus horários, e o celular avisa quando chega a hora. Ele também conta o que resta
+          na caixa e avisa antes de acabar.
+        shots: [medicines]
+      - title: Sintomas que dá para acompanhar
+        text: >-
+          Formulários curtos registram o humor, o estado físico e os sintomas, seguindo a UPDRS, a escala de avaliação usada
+          para o Parkinson. Um teste de toque com o dedo leva 15 segundos. Gráficos mostram como tudo isso muda ao longo das
+          semanas.
+        shots: [test, progress]
+      - title: Feito para duas pessoas
+        text: >-
+          Paciente e cuidador entram na mesma história por lados diferentes. O cuidador pode preencher pelo paciente e ver
+          como ele está. A maioria das pessoas para quem ele foi pensado tem mais idade, por isso as telas são limpas e os
+          botões são grandes.
+        shots: [login]

@@ -1,0 +1,42 @@
+---
+/** What a browser without JavaScript gets after sending the form. worker/contact.js fills in the second one. */
+import type { GetStaticPaths } from 'astro';
+import { LOCALES, contactPath, homePath, localeParam, t, type Locale } from '../../../i18n';
+import { person } from '../../../config/site';
+import Page from '../../../layouts/Page.astro';
+
+export const getStaticPaths = (() => LOCALES.flatMap((locale) => (['sent', 'notSent'] as const).map((answer) => ({
+  params: { locale: localeParam(locale), contact: t(locale).routes.contact, answer: t(locale).routes[answer] }, props: { locale, answer },
+})))) satisfies GetStaticPaths;
+
+const { locale, answer } = Astro.props as { locale: Locale; answer: 'sent' | 'notSent' };
+const { sent, notSent } = t(locale).form;
+const text = answer === 'sent' ? sent : notSent;
+const alternates = Object.fromEntries(LOCALES.map((l) => [l, contactPath(l, answer)]));
+---
+
+<Page locale={locale} title={`${text.title}, ${person.name}`} description={text.lead} alternates={alternates} footer="brief" noindex>
+  <section class="wrap">
+    <h1>{text.title}</h1>
+    <p class="lead">{text.lead}</p>
+    {answer === 'sent' ? (
+      <p><a href={homePath(locale, '#work')}>{sent.next}</a></p>
+    ) : (
+      <Fragment>
+        {Object.entries(notSent.why).map(([word, why]) => <p class="why" hidden data-why={word}>{why}</p>)}
+        <p><a class="button" id="mail" href={`mailto:${person.email}`}>{notSent.open}</a></p>
+        <p set:html={notSent.text.replace('{email}', `<a href="mailto:${person.email}">${person.email}</a>`)} />
+        <textarea rows="10" readonly aria-label={notSent.label}></textarea>
+      </Fragment>
+    )}
+  </section>
+</Page>
+
+<style>
+  section { display: grid; gap: 1.25rem; justify-items: start; padding-top: clamp(9rem, 20vh, 13rem); }
+  h1 { font-size: clamp(2.2rem, 6vw, 5rem); letter-spacing: -0.025em; max-width: 14em; }
+  p { max-width: 44rem; }
+  .button { background: var(--ink); color: var(--ground); }
+  .button:hover { background: var(--ink); }
+  textarea { width: 100%; max-width: 46rem; padding: 0.7rem 0.9rem; font: inherit; color: inherit; background: light-dark(#fff, #240f29); border: 2px solid var(--ink-soft); border-radius: 4px; }
+</style>

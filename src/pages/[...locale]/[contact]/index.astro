@@ -1,0 +1,42 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { LOCALES, contactPath, localeParam, t, type Locale } from '../../../i18n';
+import { contactPage } from '../../../lib/data';
+import Page from '../../../layouts/Page.astro';
+import Form from '../../../components/Form.astro';
+import Water from '../../../components/Water.astro';
+
+export const getStaticPaths = (() => LOCALES.map((locale) => ({ params: { locale: localeParam(locale), contact: t(locale).routes.contact }, props: { locale } }))) satisfies GetStaticPaths;
+
+const { locale } = Astro.props as { locale: Locale };
+const d = t(locale);
+const alternates = Object.fromEntries(LOCALES.map((l) => [l, contactPath(l)]));
+---
+
+<Page locale={locale} title={d.contact.pageTitle} description={d.contact.description} alternates={alternates} data={contactPage(contactPath(locale), d.contact.pageTitle, d.questions.list)} footer="brief">
+  <header class="head">
+    <h1 class="wrap">{d.contact.title}</h1>
+    <Water height={130} front={-190} length={390} rise={30} />
+    <div class="deep on-silt wrap"><p class="lead">{d.contact.lead}</p></div>
+  </header>
+  <div class="ask wrap"><Form locale={locale} /></div>
+  <section class="questions wrap">
+    <h2>{d.questions.title}</h2>
+    {d.questions.list.map(([question, answer]) => <div><h3>{question}</h3><p set:html={answer} /></div>)}
+  </section>
+</Page>
+
+<style>
+  .head { background: var(--sky); padding-top: clamp(8.5rem, 17vh, 11rem); isolation: isolate; --water: clamp(2.5rem, 8vw, 7.5rem); }
+  /* The letters stand in the river, as at the end of every other page */
+  h1 { font-size: clamp(2rem, 12.2vw, 11rem); letter-spacing: -0.02em; line-height: 0.9; white-space: nowrap; position: relative; z-index: -1; margin-bottom: calc(var(--water) * -0.36 - 0.12em); }
+  .deep { background: var(--silt-deep); margin-top: -1px; padding-block: clamp(1rem, 2vw, 1.75rem) clamp(2.25rem, 4vw, 3.5rem); }
+  .lead { max-width: 44rem; }
+  .ask { padding-top: clamp(2.5rem, 5vw, 4.5rem); }
+  .questions { padding-top: var(--section); }
+  h2 { margin-bottom: clamp(1.75rem, 3vw, 2.75rem); }
+  .questions div { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); padding-block: clamp(1.25rem, 2.2vw, 1.9rem); border-top: 1px solid var(--rule); }
+  h3 { grid-column: 1 / span 5; font-size: 1.35rem; line-height: 1.2; }
+  .questions p { grid-column: 6 / span 6; }
+  @media (max-width: 56rem) { .questions div { display: block; } .questions p { margin-top: 0.5rem; } }
+</style>

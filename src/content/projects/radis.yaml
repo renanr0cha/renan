@@ -1,0 +1,95 @@
+name: Radis
+order: 2
+group: canada
+status: stores
+platform:
+  en: iPhone and Android
+  pt: iPhone e Android
+type: MobileApplication
+os: iOS, Android
+category: ShoppingApplication
+built: [React Native, Expo, TypeScript, Fastify]
+url: https://radis.northedge.app/
+cover: top
+shots:
+  - id: top
+    src: ../../assets/work/radis-top.webp
+    kind: page
+    alt:
+      en: "The Radis website, printed like a long receipt: Is that a good price? Your receipts know. Beside it, the price of a bottle of olive oil falls from $18.99 to $14.99."
+      pt: "O site do Radis, impresso como uma nota comprida: “Is that a good price? Your receipts know.” Ao lado, o preço de uma garrafa de azeite cai de $18.99 para $14.99."
+  - id: receipt
+    src: ../../assets/work/radis-receipt.webp
+    kind: page
+    alt:
+      en: A receipt being read line by line, while the app’s screen fills with the same items.
+      pt: Uma nota sendo lida linha por linha, enquanto a tela do aplicativo se enche com os mesmos itens.
+  - id: review
+    src: ../../assets/work/radis-review.webp
+    kind: page
+    alt:
+      en: "The review screen: one line matched by itself, one suggested and one still unknown."
+      pt: "A tela de revisão: uma linha reconhecida sozinha, uma sugerida e uma ainda desconhecida."
+  - id: deal
+    src: ../../assets/work/radis-deal.webp
+    kind: page
+    alt:
+      en: A shelf price of $15.99 placed between the lowest price paid, $14.99, and the average, $17.12.
+      pt: Um preço de prateleira de $15.99 entre o menor preço já pago, $14.99, e a média, $17.12.
+text:
+  en:
+    search:
+      title: Radis, a grocery receipt and price app
+      description: >-
+        Radis reads Costco and Walmart Canada receipts with the phone’s camera and keeps a price history, so in the aisle you know whether a price is good.
+    line: Reads your grocery receipts and remembers what you really paid.
+    intro: >-
+      Is $15.99 a good price for olive oil? Your old receipts know. Radis reads Costco and Walmart Canada receipts with
+      the phone’s camera and builds a price history for each product, so in the aisle you can check a shelf price
+      against your own past instead of somebody’s average.
+    sections:
+      - title: Receipts are written in code
+        text: >-
+          ORG EVOO 1L is a bottle of olive oil. You link a line to a product once, and the app recognises it on the next
+          receipt. Lines you can’t place can wait. What you spent is counted either way, so the month adds up before the
+          list is tidy.
+        shots: [review]
+      - title: Comparing fairly
+        text: >-
+          Weighed food is compared by the kilogram, so the $11.17 pack of chicken can lose to the $13.66 one. A barcode
+          scan pins down the exact size, and one litre is never compared with two.
+        shots: [deal]
+      - title: The receipt stays with you
+        text: >-
+          The text is read on the phone itself. There’s no account and no ads, and photos, prices and totals are never
+          uploaded. The website lists the few things that are sent, and when, as an itemised bill.
+        shots: [receipt]
+        big: true
+  pt:
+    search:
+      title: Radis, app de preços do mercado
+      description: >-
+        O Radis lê notas do Costco e do Walmart canadenses com a câmera do celular e guarda o histórico de preços, para você saber na hora se o preço é bom.
+    line: Lê as notas do mercado e lembra quanto você pagou de verdade.
+    intro: >-
+      $15.99 é um bom preço para um azeite? As suas notas antigas sabem. O Radis lê notas do Costco e do Walmart
+      canadenses com a câmera do celular e monta um histórico de preços de cada produto. No corredor do mercado, você
+      compara a prateleira com o seu próprio passado, e não com a média dos outros.
+    sections:
+      - title: Nota fiscal é escrita em código
+        text: >-
+          ORG EVOO 1L é uma garrafa de azeite. Você liga a linha ao produto uma vez e o aplicativo reconhece na próxima
+          nota. O que você não souber pode esperar. O gasto entra na conta de qualquer jeito, então o mês fecha antes de
+          a lista estar em ordem.
+        shots: [review]
+      - title: Comparar direito
+        text: >-
+          Comida pesada é comparada por quilo, então a bandeja de frango de $11.17 pode perder para a de $13.66. O código
+          de barras define o tamanho exato, e um litro nunca é comparado com dois.
+        shots: [deal]
+      - title: A nota fica com você
+        text: >-
+          O texto é lido no próprio celular. Não há conta nem anúncios, e fotos, preços e totais nunca são enviados. O
+          site lista as poucas coisas que saem do aparelho, e quando, como uma nota com todos os itens.
+        shots: [receipt]
+        big: true

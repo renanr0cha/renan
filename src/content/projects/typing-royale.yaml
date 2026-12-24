@@ -1,0 +1,84 @@
+name: Typing Royale
+order: 7
+group: leisure
+status: beta
+platform:
+  en: Any browser, with a physical keyboard
+  pt: Qualquer navegador, com teclado físico
+type: VideoGame
+category: GameApplication
+browser: true
+free: true
+built: [Elixir, Phoenix, PostgreSQL, TypeScript]
+url: https://typing-royale.northedge.app/
+cover: top
+shots:
+  - id: top
+    src: ../../assets/work/typing-royale-top.webp
+    kind: page
+    alt:
+      en: "The Typing Royale website, black with monospaced letters: first to finish this sentence wins. Four made-up racers are typing that same sentence in four colours."
+      pt: "O site do Typing Royale, preto com letras de máquina: “first to finish this sentence wins”. Quatro competidores inventados digitam essa mesma frase em quatro cores."
+  - id: race
+    src: ../../assets/work/typing-royale-race.webp
+    kind: page
+    alt:
+      en: The race screen, with the passage half typed and five progress bars below it.
+      pt: A tela da corrida, com o texto pela metade e cinco barras de progresso embaixo.
+  - id: ghosts
+    src: ../../assets/work/typing-royale-ghosts.webp
+    kind: page
+    alt:
+      en: "The part of the page that asks: what happens when nobody else is online? Small ghosts run along lines of text."
+      pt: "A parte da página que pergunta o que acontece quando não há mais ninguém online. Fantasminhas correm sobre linhas de texto."
+text:
+  en:
+    search:
+      title: Typing Royale, a live typing race
+      description: >-
+        A free typing race in the browser for up to ten people. How Elixir and Phoenix keep everybody on one clock, and what happens when nobody is waiting.
+    line: Up to ten people, one passage, and the first to finish wins.
+    intro: >-
+      A free typing race in the browser. Everybody gets the same passage at the same moment and sees how far the others
+      have got while they type. There’s nothing to install and no need to sign up.
+    sections:
+      - title: The headline is the game
+        text: >-
+          The big sentence at the top of the site is a race. Start typing and you’re in it, against four made-up racers.
+          It explains the rules in the time it takes to read them.
+      - title: Many people, one clock
+        text: >-
+          The server is written in Elixir with Phoenix, which are made for keeping many live connections open. If yours
+          drops, you have 15 seconds to come back, and you carry on from the same letter.
+        shots: [race]
+      - title: Nobody waits alone
+        text: >-
+          If the queue is empty, after about 15 seconds you race against ghosts, which are recorded runs of other players.
+          They’re always labelled as ghosts, and those races don’t count for the leaderboard.
+        shots: [ghosts]
+        big: true
+  pt:
+    search:
+      title: Typing Royale, corrida de digitação
+      description: >-
+        Uma corrida de digitação gratuita no navegador, para até dez pessoas. Como Elixir e Phoenix mantêm todos no mesmo relógio, e o que fazer sem fila.
+    line: Até dez pessoas, um texto, e quem terminar primeiro ganha.
+    intro: >-
+      Uma corrida de digitação gratuita no navegador. Todo mundo recebe o mesmo texto no mesmo instante e vê até onde os
+      outros chegaram enquanto digita. Não precisa instalar nada nem criar conta.
+    sections:
+      - title: O título é o jogo
+        text: >-
+          A frase enorme no topo do site é uma corrida. Comece a digitar e você já está nela, contra quatro competidores
+          inventados. Ela explica as regras no tempo que se leva para ler.
+      - title: Muita gente, um relógio só
+        text: >-
+          O servidor é escrito em Elixir com Phoenix, feitos para manter muitas conexões abertas ao mesmo tempo. Se a sua
+          cair, você tem 15 segundos para voltar e continua da mesma letra.
+        shots: [race]
+      - title: Ninguém fica esperando sozinho
+        text: >-
+          Se a fila estiver vazia, depois de uns 15 segundos você corre contra fantasmas, que são corridas gravadas de
+          outras pessoas. Eles sempre aparecem como fantasmas, e essas corridas não contam para o ranking.
+        shots: [ghosts]
+        big: true
