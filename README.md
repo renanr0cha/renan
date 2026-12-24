@@ -16,7 +16,7 @@ npm run dev      # http://localhost:4321, updates while you edit
 npm run check    # types
 npm run build    # writes dist/
 npm test         # checks dist/: links, languages, policy, weight
-npm run serve    # http://localhost:4330, dist/ with the real security headers
+npm run serve    # http://localhost:4330, dist/ with the real headers and 404 page
 ```
 
 ## Change the content
@@ -49,25 +49,19 @@ The Writing section, the page and the RSS feed appear by themselves. Give the Po
 
 ## Put it online
 
-`dist/` is plain files, so any host will do. Two settings, both optional:
-
-- `SITE_URL`: the address, without a path. Default `https://renan.northedge.app`.
-- `BASE_PATH`: the folder, if there is one. Default `/`.
-
-**Docker.** `docker build --build-arg SITE_URL=https://example.com -t renan .` makes an nginx image that listens on 8080, answers `/healthz`, runs without root, and sends the headers in `hosting/security-headers.conf`.
-
-**GitHub Pages.** For `https://renanr0cha.github.io/renan/`:
+Cloudflare serves `dist/` from a Worker called `renan-site`, set up in `wrangler.jsonc`. The headers and the caching are in `public/_headers`.
 
 ```sh
-SITE_URL=https://renanr0cha.github.io BASE_PATH=/renan npm run build
-BASE_PATH=/renan npm test
+npx wrangler deploy --dry-run   # builds, and says what would be sent
+npx wrangler dev                # the built site on Cloudflare's own local server
+npx wrangler deploy             # puts it online
 ```
 
-Pages can't send headers, so the content security policy is also in each page.
+The address is one setting: `site` in `astro.config.mjs`, or `SITE_URL` when building. Attach the same address to the Worker under Settings > Domains & Routes.
 
 ## Looking after it
 
-- CI runs the audit, types, build and checks on every pull request. Dependabot opens one grouped pull request a week for each of npm, GitHub Actions and Docker.
+- CI runs the audit, types, build and checks on every pull request. Dependabot opens one grouped pull request a week for each of npm and GitHub Actions.
 - `overrides` in `package.json` lifts three packages deep inside Astro's SVG tool to versions without known problems. Remove them when `npm audit` is clean without them.
 - `scripts/icons.mjs` draws the favicon. `scripts/previews.mjs` photographs the pages for `public/og/`.
 

@@ -10,8 +10,3 @@ updates:
     schedule: { interval: weekly, day: monday }
     groups:
       actions: { patterns: ['*'] }
-  - package-ecosystem: docker
-    directory: /
-    schedule: { interval: weekly, day: monday }
-    groups:
-      docker: { patterns: ['*'] }

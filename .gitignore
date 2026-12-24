@@ -14,6 +14,10 @@ npm-debug.log*
 # environment
 .env
 .env.*
+.dev.vars*
+
+# Cloudflare's local server
+.wrangler/
 
 # macOS
 .DS_Store

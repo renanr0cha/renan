@@ -23,9 +23,6 @@ const d = t(locale);
 const full = (path: string) => new URL(path, Astro.site).href;
 const image = full(at(preview ?? `/og/${locale}.jpg`));
 const hasNotes = (await notesIn(locale)).length > 0;
-
-// The same rules as the server's header, for places where headers cannot be set (GitHub Pages)
-const csp = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'";
 ---
 
 <!doctype html>
@@ -35,7 +32,6 @@ const csp = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 's
     {/* First in line: Chrome drops the page transition if it meets a script before the rule that asks for one */}
     <link rel="stylesheet" href={styles} />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={csp} />}
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={full(alternates[locale] ?? Astro.url.pathname)} />

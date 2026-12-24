@@ -1,0 +1,13 @@
+{
+  "name": "renan-site",
+  "compatibility_date": "2026-12-23",
+  "build": { "command": "npm run build" }, // writes dist/
+  "assets": {
+    "directory": "dist",
+    "not_found_handling": "404-page"
+  },
+  // The site answers at its own domain only, which is attached in the dashboard
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": false }
+}

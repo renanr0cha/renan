@@ -5,7 +5,7 @@ The site reads well without these answers. Each one says where the answer goes. 
 ## Before it goes online
 
 1. **What is the site's address?** I used `https://renan.northedge.app`, which is a guess. It appears in canonical links, the sitemap and link previews.
-   Where: `SITE_URL` when building, or the default in `astro.config.mjs`, in `Dockerfile` (`ARG SITE_URL`) and in `docs/profile-README.md`.
+   Where: `site` in `astro.config.mjs`, and `docs/profile-README.md`.
 2. **Is the first-person text true to you?** I wrote it from your GitHub profile, your READMEs and your sites. Please read `src/i18n/en.ts` and `src/i18n/pt.ts`, above all `hero`, `work`, `does` and `about`.
 3. **"Where I come from … there's a river that now and then runs backwards": is that fair?** Your profile says you're proud of your Amazonian roots, not which town you're from. If your river has no pororoca, or you'd like to name the town, change it.
    Where: `hero.waveNote` and `about.paragraphs` in `src/i18n/en.ts` and `pt.ts`.

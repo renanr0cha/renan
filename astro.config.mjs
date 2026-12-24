@@ -2,14 +2,12 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// Both can be set from outside, so the same code serves from any address:
-//   SITE_URL=https://example.com BASE_PATH=/renan npm run build
+// The address of the site, used in canonical links, the sitemap and link previews. Change it
+// here only, or set it from outside: SITE_URL=https://example.com npm run build
 const site = process.env.SITE_URL ?? 'https://renan.northedge.app';
-const base = process.env.BASE_PATH ?? '/';
 
 export default defineConfig({
   site,
-  base,
   output: 'static',
   trailingSlash: 'always',
   // Every script and style is a file of our own, so the content security policy

@@ -5,7 +5,6 @@ import { join, relative } from 'node:path';
 import { gzipSync } from 'node:zlib';
 
 const root = new URL('../dist/', import.meta.url).pathname;
-const base = (process.env.BASE_PATH ?? '/').replace(/\/$/, '');
 const EMAIL = 'renanrochadev@gmail.com';
 const FIRST_VIEW_KB = 600;
 
@@ -24,8 +23,8 @@ const html = new Map(pages.map((f) => [f, read(f)]));
 /** The file behind an address of our own, or nothing if it is not there */
 function find(path) {
   const clean = decodeURIComponent(path.split(/[?#]/)[0]);
-  if (!clean.startsWith(`${base}/`)) return undefined;
-  const file = join(root, clean.slice(base.length));
+  if (!clean.startsWith('/')) return undefined;
+  const file = join(root, clean);
   if (existsSync(file) && statSync(file).isFile()) return file;
   return clean.endsWith('/') && existsSync(join(file, 'index.html')) ? join(file, 'index.html') : undefined;
 }
@@ -89,6 +88,13 @@ for (const file of files.filter((f) => /\.(html|css|js|xml|txt|svg)$/.test(f))) 
   if (/lorem ipsum/i.test(text)) bad(file, 'lorem ipsum');
   if (file.endsWith('.css')) for (const [, url] of text.matchAll(/url\(["']?([^"')]+)/g)) if (!url.startsWith('data:') && !find(url)) bad(file, `cannot load ${url}`);
 }
+
+// What Cloudflare is told
+const headers = existsSync(join(root, '_headers')) ? read(join(root, '_headers')) : '';
+for (const name of ['Content-Security-Policy', 'Strict-Transport-Security', 'X-Content-Type-Options', 'X-Frame-Options', 'Referrer-Policy', 'Permissions-Policy', 'Cross-Origin-Opener-Policy'])
+  if (headers.split(`\n  ${name}: `).length !== 2) bad(join(root, '_headers'), `${name} should be there once`);
+if (/unsafe|\*[ ;]|https?:[ ;]/.test(headers.match(/Content-Security-Policy: (.*)/)?.[1] ?? '')) bad(join(root, '_headers'), 'the content security policy is too loose');
+if (headers.split('\n').some((l) => l.length > 2000)) bad(join(root, '_headers'), 'Cloudflare drops lines over 2,000 characters');
 
 // Weight of the first view: the page, its styles and scripts (compressed), fonts, and pictures that are not lazy at their largest
 const size = (file) => (/\.(html|css|js|svg)$/.test(file) ? gzipSync(readFileSync(file)).length : statSync(file).size);
