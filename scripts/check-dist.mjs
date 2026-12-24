@@ -50,7 +50,7 @@ for (const [file, text] of html) {
   // Every file is there, and from elsewhere comes only what the settings turn on
   const loads = [...['img', 'script', 'source', 'video', 'audio', 'iframe'].flatMap((n) => all(text, n).flatMap(sources)),
     ...links.filter((l) => /stylesheet|preload|icon|manifest/.test(attr(l, 'rel') ?? '')).map((l) => attr(l, 'href'))];
-  for (const src of loads) if (!find(src) && !policy.some(([what, from]) => what === 'script-src' && src === from)) bad(file, `cannot load ${src}`);
+  for (const src of loads) if (!find(src) && !policy.some(([what, from]) => what === 'script-src' && (src === from || src.startsWith(from + '/')))) bad(file, `cannot load ${src}`);
 
   // The content security policy forbids these
   if (/<style[\s>]/.test(text) || /<[a-z][^>]*\sstyle="/.test(text)) bad(file, 'inline style');
